@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Kavanah Matrix — Virtual Radionics &amp; Scalar Studio</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #162032;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --green: #6ef3a5;
+      --green-bg: #111827;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --warn: #fbbf24;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .app-header {
+      max-width: 1280px;
+      margin: 0 auto 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #f8fafc;
+    }
+
+    .app-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .nav-tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .nav-tab {
+      min-height: 40px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-tab.active {
+      background: var(--accent);
+      color: #082f49;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .layout {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .card-title {
+      margin: 0 0 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      min-height: 44px;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s, transform 0.05s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #082f49;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: #334155;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #475569;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger-hover);
+    }
+
+    .readout-box {
+      background: var(--green-bg);
+      color: var(--green);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #1f2937;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+    }
+
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      color: var(--text);
+      min-height: 28px;
+    }
+
+    .toggle-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .gain-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .gain-row input[type="range"] {
+      flex: 1;
+      height: 28px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .gain-val {
+      min-width: 44px;
+      text-align: right;
+      font-family: ui-monospace, monospace;
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+
+    .dac-note {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 9px 11px;
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .transport-btns {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #6ef3a5);
+      transition: width 0.15s ease-out;
+    }
+
+    .pulse-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .status-text {
+      font-size: 0.85rem;
+      color: var(--muted);
+      min-height: 20px;
+    }
+
+    .status-text.active {
+      color: var(--green);
+    }
+
+    .canvas-wrap {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    #decagonCanvas {
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 1 / 1;
+      display: block;
+    }
+
+    /* Guide View */
+    .guide-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .guide-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .guide-full {
+      grid-column: 1 / -1;
+    }
+
+    .guide-list {
+      margin: 0;
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .guide-list li {
+      margin-bottom: 8px;
+    }
+
+    .guide-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      margin-right: 6px;
+    }
+
+    .warn-box {
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      color: #fde68a;
+      margin-top: 10px;
+    }
+
+    /* Urdu RTL Guide */
+    .urdu-rtl {
+      direction: rtl;
+      text-align: right;
+      font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Segoe UI", Tahoma, sans-serif;
+      line-height: 1.95;
+    }
+
+    .urdu-rtl .card-title {
+      letter-spacing: 0;
+      font-size: 1.02rem;
+    }
+
+    .urdu-rtl .guide-list {
+      padding-left: 0;
+      padding-right: 20px;
+      font-size: 0.98rem;
+    }
+
+    .urdu-rtl .badge {
+      margin-right: 0;
+      margin-left: 8px;
+    }
+
+    .urdu-rtl code {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      background: var(--surface-2);
+      padding: 0 6px;
+      border-radius: 4px;
+      color: var(--accent);
+      font-family: ui-monospace, monospace;
+      font-size: 0.86rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .modal h3 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1 class="app-title">KAVANAH MATRIX — SCALAR STUDIO</h1>
+      <div class="app-subtitle">Virtual Radionics, Abjad Qamari &amp; Malcolm Rae Geometric Broadcaster</div>
+    </div>
+    <nav class="nav-tabs" aria-label="View Switcher">
+      <button type="button" class="nav-tab active" data-tab="studio">Studio</button>
+      <button type="button" class="nav-tab" data-tab="guide">Operator Guide</button>
+      <button type="button" class="nav-tab" data-tab="urdu">اردو گائیڈ</button>
+    </nav>
+  </header>
+
+  <!-- STUDIO VIEW -->
+  <section id="view-studio" class="view-section active">
+    <main class="layout">
+      <!-- LEFT PANEL -->
+      <section class="panel">
+        <!-- 1. Preset Selector -->
+        <div class="card">
+          <h2 class="card-title">1. Sacred Code &amp; Rate Presets</h2>
+          <div class="row">
+            <select id="presetSelect" aria-label="Preset selector"></select>
+            <button type="button" id="btnOpenPresetModal" class="btn-secondary" style="white-space: nowrap;">+ Save</button>
+          </div>
+        </div>
+
+        <!-- 2. Target Witness & Rate Parameters -->
+        <div class="card">
+          <h2 class="card-title">2. Target Witness &amp; Rate Parameters</h2>
+          <div class="field">
+            <label for="inputCode">Agesta Sacred Code (Numeric)</label>
+            <input id="inputCode" type="text" inputmode="numeric" value="520" placeholder="e.g. 520" />
+          </div>
+          <div class="field">
+            <label for="inputTarget">Target Name (Urdu / English)</label>
+            <input id="inputTarget" type="text" dir="auto" value="" placeholder="Enter name in Urdu (اردو) or English" />
+          </div>
+          <div class="field">
+            <label for="inputIntention">Intention / Remedy Focus</label>
+            <input id="inputIntention" type="text" dir="auto" value="Complete Cellular &amp; Vital Force Restoration" placeholder="Intention or remedy focus" />
+          </div>
+        </div>
+
+        <!-- 3. Live Readout -->
+        <div class="card">
+          <h2 class="card-title">3. Live Abjad, Multi-Base &amp; Carrier Readout</h2>
+          <pre id="readoutBox" class="readout-box"></pre>
+        </div>
+
+        <!-- 4. Audio Hardware & Scalar Routing -->
+        <div class="card">
+          <h2 class="card-title">4. Audio DAC &amp; Mobius Coil Scalar Routing</h2>
+          <div class="field" id="deviceRow" style="display: none;">
+            <label for="deviceSelect">Output DAC (Supported Browsers)</label>
+            <div class="row">
+              <select id="deviceSelect"></select>
+              <button type="button" id="btnRefreshDevices" class="btn-secondary">Refresh</button>
+            </div>
+          </div>
+          <div class="toggle-list">
+            <label class="toggle-item">
+              <input type="checkbox" id="chkSchumann" checked />
+              <span>7.83 Hz Schumann Resonance AM Carrier Envelope</span>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="chkPhaseInvert" checked />
+              <span>180° Stereo Phase Inversion (R = -L for Mobius / Bifilar Coil)</span>
+            </label>
+          </div>
+          <div class="gain-row">
+            <label for="rangeGain" style="margin: 0; white-space: nowrap;">Output Gain</label>
+            <input type="range" id="rangeGain" min="0.1" max="1.0" step="0.05" value="0.75" />
+            <span id="gainVal" class="gain-val">0.75</span>
+          </div>
+          <div class="dac-note">
+            <strong>Tablet / USB-C DAC Note:</strong> Connect your USB DAC or headphones before starting. Keep system Mono Audio, Spatial Audio, and EQ turned <strong>OFF</strong> so the 180° phase-inverted (R = -L) Mobius signal stays pure.
+          </div>
+        </div>
+
+        <!-- 5. Transport & 45-Pulse -->
+        <div class="card">
+          <h2 class="card-title">5. Agesta 45-Pulse Scalar Transmitter</h2>
+          <div class="transport-btns">
+            <button type="button" id="btnStart" class="btn-primary">▶ START 45-PULSE BROADCAST</button>
+            <button type="button" id="btnStop" class="btn-danger" disabled>■ STOP</button>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+          <div class="pulse-meta">
+            <span id="pulseText">Pulse: 0 / 45</span>
+            <span id="pulseTimer" style="font-weight: 500; color: var(--muted); font-size: 0.85rem;">600 ms ON / 250 ms OFF</span>
+          </div>
+          <div id="statusText" class="status-text">Ready — Configure intention and start 45-pulse broadcast.</div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL -->
+      <section class="panel">
+        <div class="card">
+          <h2 class="card-title">Malcolm Rae Double Decagon Geometric Witness Card</h2>
+          <div class="canvas-wrap">
+            <canvas id="decagonCanvas" width="900" height="900"></canvas>
+          </div>
+          <button type="button" id="btnExportPng" class="btn-primary" style="width: 100%;">
+            Export 300 DPI Printable Geometric Card (PNG)
+          </button>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <!-- OPERATOR GUIDE VIEW -->
+  <section id="view-guide" class="view-section">
+    <div class="guide-container">
+      <div class="card guide-full">
+        <h2 class="card-title">How Kavanah Matrix Works — Quick Operator Guide</h2>
+        <p style="margin: 0 0 8px; color: #cbd5e1; font-size: 0.94rem;">
+          <strong>What does "Kavanah" mean?</strong> <em>Kavanah</em> (Hebrew: <strong>כַּוָּנָה</strong>) is a Hebrew word meaning <strong>sincere intention</strong>, <strong>focused direction of the heart and mind</strong>, or <strong>conscious awareness</strong>—the core principle behind directing a radionic rate.
+        </p>
+        <p style="margin: 0; color: #cbd5e1; font-size: 0.94rem;">
+          This studio combines <strong>Agesta Sacred Codes</strong>, <strong>Abjad Qamari numerology</strong>,
+          <strong>Malcolm Rae geometric witness cards</strong>, and a <strong>45-pulse phase-inverted scalar audio broadcaster</strong>
+          designed for tablets connected to a USB DAC, Mobius/Bifilar coil, or folded headphones.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Step-by-Step Session Workflow</h2>
+        <ol class="guide-list">
+          <li><span class="badge">1</span><strong>Choose a Preset or Enter Code:</strong> Pick a built-in preset or type any numeric Agesta Sacred Code (e.g., <code>520</code>, <code>911</code>, <code>777</code>).</li>
+          <li><span class="badge">2</span><strong>Enter Target Name:</strong> Type the subject's name in <strong>Urdu (اردو)</strong>, <strong>Arabic</strong>, or <strong>English</strong>.</li>
+          <li><span class="badge">3</span><strong>Set Intention:</strong> Describe the remedy or focus. Every change updates the live readout and geometric card immediately.</li>
+          <li><span class="badge">4</span><strong>Connect Coil / DAC:</strong> Plug in your USB-C DAC or headphones, then tap <strong>▶ START 45-PULSE BROADCAST</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Understanding the Live Readout</h2>
+        <ul class="guide-list">
+          <li><strong>Target Value (Abjad Qamari):</strong> Urdu/Arabic letters are summed using traditional Abjad Qamari values. If English/Latin text is entered, a deterministic SHA-256 seed is used instead.</li>
+          <li><strong>Master Seed:</strong> <code>Agesta Code + Target Value</code>.</li>
+          <li><strong>Base-10 Rate:</strong> 5-digit dial rate (<code>X-X-X-X-X</code>) derived from the Master Seed for traditional dial instruments.</li>
+          <li><strong>Rae Scales:</strong> Mapped coordinates for <strong>Base-44</strong> (1–44) and <strong>Base-336</strong> (1–336) Malcolm Rae card decks.</li>
+          <li><strong>Carrier Frequency:</strong> Mapped cleanly between <strong>110 Hz and 880 Hz</strong> from the Master Seed.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">45-Pulse Scalar Audio &amp; Mobius Coil Routing</h2>
+        <ul class="guide-list">
+          <li><strong>45-Pulse Protocol:</strong> Transmits 45 discrete pulses (<strong>600 ms active</strong>, <strong>250 ms silent gap</strong>) with a 20 ms cosine fade-in/out to prevent coil or DAC clicks.</li>
+          <li><strong>7.83 Hz Schumann AM:</strong> Modulates the carrier sine wave with the Earth's 7.83 Hz Schumann resonance envelope.</li>
+          <li><strong>180° Phase Inversion (R = -L):</strong> Sends the exact opposite polarity to the Right channel vs. Left channel so opposing magnetic fields in a Mobius/Bifilar coil or folded MH 700 headphones cancel into a longitudinal scalar field.</li>
+        </ul>
+        <div class="warn-box">
+          <strong>Important Tablet Settings:</strong> Turn <strong>OFF</strong> Mono Audio, Spatial Audio / Dolby Atmos, and Equalizers in your tablet's system settings so the Left and Right channels stay cleanly inverted.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Double Decagon Card &amp; Tablet App Setup</h2>
+        <ul class="guide-list">
+          <li><strong>7 Geometric Spokes:</strong> Generated deterministically via SHA-256 from your Code, Target Name, Intention, and Abjad value.</li>
+          <li><strong>300 DPI PNG Export:</strong> Tap <strong>Export 300 DPI Printable Geometric Card</strong> to save a crisp 1500×1500 px white card ready to print or place on a witness plate.</li>
+          <li><strong>Custom Presets:</strong> Tap <strong>+ Save</strong> to store your own codes and intentions locally on your tablet.</li>
+          <li><strong>Install on Tablet Home Screen:</strong> Open this page in <strong>Safari (iPad)</strong> or <strong>Chrome (Android)</strong>, tap <strong>Share / Menu → Add to Home Screen</strong> to use it like a native app.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- URDU GUIDE VIEW -->
+  <section id="view-urdu" class="view-section urdu-rtl">
+    <div class="guide-container">
+      <div class="card guide-full">
+        <h2 class="card-title">کَوَانَہ میٹرکس (Kavanah Matrix) — مکمل نظریہ اور عملی رہنمائی</h2>
+        <p style="margin: 0 0 8px; color: #cbd5e1; font-size: 0.98rem;">
+          <strong>لفظ "Kavanah" کا مطلب:</strong> <em>کَوَانَہ (Kavanah / כַּוָּנָה)</em> ایک <strong>عبرانی (Hebrew)</strong> لفظ ہے جس کا مطلب <strong>سچی نیت، دل و دماغ کی یکسوئی، اور شعوری توجہ</strong> ہے—اور یہی ریڈیونکس میں کسی بھی ہدف کی طرف توانائی بھیجنے کی اصل بنیاد ہے۔
+        </p>
+        <p style="margin: 0; color: #cbd5e1; font-size: 0.98rem;">
+          یہ سافٹ ویئر <strong>ریڈیونکس (Radionics)</strong>، <strong>ابجدِ قمری</strong>،
+          <strong>ایگیسٹا مقدس اعداد (Agesta Sacred Codes)</strong>، <strong>میلکم رے کے جیومیٹری کارڈز</strong>،
+          اور <strong>اسکیلر ویو آڈیو براڈکاسٹنگ</strong> کو یکجا کرتا ہے۔ اس کا مقصد نیت (Intention) اور ہدف (Target) کو
+          ریاضیاتی تعدد (Frequency) اور جیومیٹری شکل میں ڈھال کر USB DAC اور Mobius کوائل کے ذریعے نشر کرنا ہے۔
+        </p>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">1. بنیادی نظریہ (Theory &amp; Science Behind It)</h2>
+        <ul class="guide-list">
+          <li><strong>ابجدِ قمری (Abjad Qamari):</strong> اردو اور عربی کے ہر حرف کی ایک روایتی عددی قیمت ہوتی ہے (مثلاً ا=1، ب=2، ج=3، غ=1000)۔ جب آپ ہدف کا نام اردو میں لکھتے ہیں تو سسٹم تمام حروف کے اعداد جمع کر کے ایک منفرد عددی شناخت نکالتا ہے۔ اگر نام انگریزی میں ہو تو <code>SHA-256</code> الگورتھم سے مستقل عدد اخذ کیا جاتا ہے۔</li>
+          <li><strong>ایگیسٹا مقدس کوڈ اور 45 نبضیں:</strong> ایگیسٹا روایت کے مطابق کسی بھی مخصوص کوڈ (مثلاً <code>520</code> شفا کے لیے، <code>911</code> درد کے لیے) کو <strong>45 مرتبہ</strong> دہرانے سے اس کی توانائی مکمل ہوتی ہے۔ اسی لیے ٹرانسمیٹر ٹھیک 45 پلس (Pulses) بھیجتا ہے۔</li>
+          <li><strong>میلکم رے ڈبل ڈیکاگون (Double Decagon):</strong> دس کونوں والے دو دائروں کے اندر 24 سیکٹرز اور 7 مخصوص خطوط (Spokes) بنائے جاتے ہیں۔ یہ 7 خطوط آپ کے کوڈ، نام، ابجد اور نیت کے امتزاج سے <code>SHA-256</code> کے ذریعے ایک منفرد جیومیٹری نقش بناتے ہیں۔</li>
+          <li><strong>اسکیلر فیلڈ اور 180° فیز انورژن (<code>R = -L</code>):</strong> عام آڈیو میں بایاں (L) اور دایاں (R) چینل ایک ہی سمت میں چلتے ہیں، لیکن جب دائیں چینل کو 180 ڈگری الٹ (Invert) کر دیا جائے اور اسے Mobius / Bifilar کوائل یا فولڈڈ ہیڈفونز پر چلایا جائے، تو دونوں اطراف کے عام مقناطیسی میدان ایک دوسرے کو منسوخ کر کے ایک <strong>لانگی ٹیوڈنل اسکیلر فیلڈ (Scalar Field)</strong> پیدا کرتے ہیں۔</li>
+          <li><strong>شومان ریزونینس (<code>7.83 Hz</code>):</strong> یہ زمین کی قدرتی برقی مقناطیسی دھڑکن ہے۔ جب کیریئر فریکوئنسی کو <code>7.83 Hz</code> کے ساتھ AM ماڈیولیٹ کیا جاتا ہے تو لہر انسانی اعصابی نظام اور قدرتی ماحول سے ہم آہنگ ہو جاتی ہے۔</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">2. اعداد و شمار کا حساب (How Metrics Are Calculated)</h2>
+        <ul class="guide-list">
+          <li><strong>Master Seed:</strong> <code>Agesta Code + Abjad Value</code> — یہ آپ کے سیشن کا بنیادی بیج ہے۔</li>
+          <li><strong>Base-10 Rate:</strong> ماسٹر سیڈ سے 5 ہندسوں کا ڈائل ریٹ (مثلاً <code>0-0-5-2-0</code>) نکالا جاتا ہے جو روایتی MK12 ریڈیونکس ڈائلز کے مطابق ہے۔</li>
+          <li><strong>Rae Scales:</strong> میلکم رے کارڈ سسٹم کے لیے <strong>Base-44</strong> (1 سے 44) اور <strong>Base-336</strong> (1 سے 336) کے کوآرڈینیٹس خودکار بنتے ہیں۔</li>
+          <li><strong>Carrier Frequency:</strong> ماسٹر سیڈ کو <strong>110 Hz سے 880 Hz</strong> کے محفوظ اور واضح سمعی دائرے میں تبدیل کیا جاتا ہے۔</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">3. سیشن چلانے کا عملی طریقہ (Step-by-Step Working)</h2>
+        <ol class="guide-list">
+          <li><span class="badge">1</span><strong>پری سیٹ یا کوڈ منتخب کریں:</strong> اوپر دی گئی فہرست سے کوئی تیار شدہ پری سیٹ چنیں یا خود کوئی عددی ایگیسٹا کوڈ لکھیں۔</li>
+          <li><span class="badge">2</span><strong>ہدف (Target) اور نیت لکھیں:</strong> متعلقہ شخص یا مقصد کا نام اردو یا انگریزی میں لکھیں اور نیچے اپنی نیت (Intention) واضح کریں۔ لائیو ریڈ آؤٹ اور ڈیکاگون کارڈ فوراً اپ ڈیٹ ہو جائیں گے۔</li>
+          <li><span class="badge">3</span><strong>USB DAC اور کوائل لگائیں:</strong> ٹیبلٹ کے ساتھ اپنا USB-C DAC، ایمپلیفائر، یا Mobius کوائل / ہیڈفونز جوڑیں۔</li>
+          <li><span class="badge">4</span><strong>سیٹنگز چیک کریں:</strong> <code>7.83 Hz Schumann</code> اور <code>180° Phase Inversion</code> پر ٹِک لگا رہنے دیں، اور Output Gain کو تقریباً <code>0.75</code> پر رکھیں۔</li>
+          <li><span class="badge">5</span><strong>براڈکاسٹ شروع کریں:</strong> <strong>▶ START 45-PULSE BROADCAST</strong> دبائیں۔ ہر پلس <strong>600 ملی سیکنڈ</strong> آن اور <strong>250 ملی سیکنڈ</strong> آف رہے گی، اور 45 پلس مکمل ہونے پر خودکار رک جائے گی۔</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">4. کارڈ پرنٹ اور ٹیبلٹ کی ضروری احتیاط</h2>
+        <ul class="guide-list">
+          <li><strong>300 DPI کارڈ ڈاؤن لوڈ:</strong> دائیں جانب موجود بٹن دبا کر آپ 1500×1500 پکسل کا صاف سفید کارڈ (PNG) ڈاؤن لوڈ کر سکتے ہیں، جسے پرنٹ کر کے وٹنس پلیٹ (Witness Plate) پر رکھا جا سکتا ہے۔</li>
+          <li><strong>اپنے پری سیٹس محفوظ کریں:</strong> <code>+ Save</code> بٹن سے آپ اپنے ذاتی کوڈز ٹیبلٹ میں محفوظ کر سکتے ہیں۔</li>
+          <li><strong>ایپ کی طرح انسٹال کریں:</strong> iPad میں Safari کے Share بٹن یا Android میں Chrome کے مینو سے <strong>Add to Home Screen</strong> کریں۔</li>
+        </ul>
+        <div class="warn-box">
+          <strong>ٹیبلٹ آڈیو کی اہم ہدایت:</strong> براڈکاسٹ شروع کرنے سے پہلے ٹیبلٹ کی سیٹنگز میں <strong>Mono Audio</strong>، <strong>Spatial Audio / Dolby Atmos</strong>، اور <strong>Equalizer (EQ)</strong> کو لازمی <strong>بند (OFF)</strong> رکھیں، ورنہ بایاں اور دایاں چینل آپس میں مل جائیں گے اور 180° فیز انورژن (<code>R = -L</code>) ختم ہو جائے گا۔
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Save Custom Preset Modal -->
+  <div id="presetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h3 id="modalTitle">Save Custom Agesta / Radionic Preset</h3>
+      <div class="field">
+        <label for="modalCat">Category</label>
+        <input id="modalCat" type="text" value="Custom Presets" />
+      </div>
+      <div class="field">
+        <label for="modalName">Preset Name</label>
+        <input id="modalName" type="text" value="" />
+      </div>
+      <div class="field">
+        <label for="modalCode">Agesta Code</label>
+        <input id="modalCode" type="text" inputmode="numeric" value="" />
+      </div>
+      <div class="field">
+        <label for="modalIntent">Intention</label>
+        <input id="modalIntent" type="text" dir="auto" value="" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="btnCancelModal" class="btn-secondary">Cancel</button>
+        <button type="button" id="btnSaveModal" class="btn-primary">Save Preset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const PRESETS_STORAGE_KEY = "kavanah_presets_v1";
+
+      const DEFAULT_PRESETS = [
+        {
+          category: "Healing & Pain Relief",
+          name: "General Physical Healing",
+          code: "520",
+          intention: "Complete Cellular & Vital Force Restoration",
+        },
+        {
+          category: "Healing & Pain Relief",
+          name: "Chronic Pain & Inflammation Relief",
+          code: "911",
+          intention: "Rapid Analgesic & Nervous System Soothing",
+        },
+        {
+          category: "Mental Peace",
+          name: "Deep Calm & Anxiety Release",
+          code: "1021",
+          intention: "Emotional Equilibrium & Mental Clarity",
+        },
+        {
+          category: "Protection",
+          name: "Auric & Etheric Shielding",
+          code: "3333",
+          intention: "Complete Subtle Body Protection",
+        },
+        {
+          category: "Abundance",
+          name: "Opening Paths & Prosperity",
+          code: "691",
+          intention: "Harmonic Flow of Resources & Opportunity",
+        },
+        {
+          category: "Spiritual Focus",
+          name: "Higher Consciousness & Alignment",
+          code: "777",
+          intention: "Inner Coherence & Spiritual Attunement",
+        },
+      ];
+
+      // Traditional Abjad Qamari Lookup Table (Urdu / Arabic)
+      const ABJAD_QAMARI_MAP = {
+        "ا": 1, "آ": 1, "أ": 1, "إ": 1, "ء": 1,
+        "ب": 2, "پ": 2,
+        "ج": 3, "چ": 3,
+        "د": 4, "ڈ": 4,
+        "ہ": 5, "ۃ": 5, "ھ": 5, "ه": 5,
+        "و": 6, "ؤ": 6,
+        "ز": 7, "ژ": 7,
+        "ح": 8,
+        "ط": 9,
+        "ی": 10, "ے": 10, "ئ": 10, "ي": 10,
+        "ک": 20, "گ": 20, "ك": 20,
+        "ل": 30,
+        "م": 40,
+        "ن": 50, "ں": 50,
+        "س": 60,
+        "ع": 70,
+        "ف": 80,
+        "ص": 90,
+        "ق": 100,
+        "ر": 200, "ڑ": 200,
+        "ش": 300,
+        "ت": 400, "ٹ": 400,
+        "ث": 500,
+        "خ": 600,
+        "ذ": 700,
+        "ض": 800,
+        "ظ": 900,
+        "غ": 1000,
+      };
+
+      // Pure JS synchronous SHA-256 (works identically on file:// and https://)
+      function sha256Bytes(str) {
+        const utf8 = new TextEncoder().encode(str);
+        const K = new Uint32Array([
+          0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+          0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+          0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+          0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+          0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+          0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+          0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+          0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+        ]);
+
+        const bitLen = utf8.length * 8;
+        const paddedLen = Math.ceil((utf8.length + 9) / 64) * 64;
+        const padded = new Uint8Array(paddedLen);
+        padded.set(utf8);
+        padded[utf8.length] = 0x80;
+
+        const view = new DataView(padded.buffer);
+        view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+        view.setUint32(paddedLen - 4, bitLen >>> 0, false);
+
+        let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+        let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+        const w = new Uint32Array(64);
+        const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+
+        for (let offset = 0; offset < paddedLen; offset += 64) {
+          for (let i = 0; i < 16; i++) {
+            w[i] = view.getUint32(offset + i * 4, false);
+          }
+          for (let i = 16; i < 64; i++) {
+            const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+            const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+            w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+          }
+
+          let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+          for (let i = 0; i < 64; i++) {
+            const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+            const ch = (e & f) ^ (~e & g);
+            const temp1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+            const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const temp2 = (S0 + maj) >>> 0;
+
+            h = g; g = f; f = e;
+            e = (d + temp1) >>> 0;
+            d = c; c = b; b = a;
+            a = (temp1 + temp2) >>> 0;
+          }
+
+          h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+          h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+        }
+
+        const out = new Uint8Array(32);
+        const outView = new DataView(out.buffer);
+        [h0, h1, h2, h3, h4, h5, h6, h7].forEach((val, idx) => outView.setUint32(idx * 4, val, false));
+        return out;
+      }
+
+      function computeAbjadQamari(text) {
+        const cleaned = text.trim();
+        if (!cleaned) return { val: 0, fallback: false };
+
+        let total = 0;
+        for (const ch of cleaned) {
+          total += ABJAD_QAMARI_MAP[ch] || 0;
+        }
+        if (total > 0) return { val: total, fallback: false };
+
+        const bytes = sha256Bytes(cleaned);
+        let hex = "";
+        for (const b of bytes) hex += b.toString(16).padStart(2, "0");
+        const fallbackVal = Number(BigInt("0x" + hex) % 10000n);
+        return { val: fallbackVal, fallback: true };
+      }
+
+      function computeRadionicMetrics(codeStr, targetName, intention) {
+        const digitsOnly = (codeStr || "").replace(/\D+/g, "");
+        const agestaNum = digitsOnly ? parseInt(digitsOnly, 10) : 520;
+
+        const { val: abjadVal, fallback: abjadFallback } = computeAbjadQamari(targetName);
+        const masterSeed = agestaNum + abjadVal;
+
+        const mod10 = ((masterSeed % 100000) + 100000) % 100000;
+        const base10Rate = String(mod10).padStart(5, "0").split("").join("-");
+
+        const rae44 = (masterSeed % 44) + 1;
+        const rae336 = (masterSeed % 336) + 1;
+        const freqHz = 110.0 + (masterSeed % 770);
+
+        const comboStr = `${agestaNum}|${targetName.trim()}|${intention.trim()}|${abjadVal}`;
+        const sha = sha256Bytes(comboStr);
+        const spokeAngles = [];
+        for (let i = 0; i < 7; i++) {
+          spokeAngles.push((sha[i] / 256.0) * 2.0 * Math.PI);
+        }
+
+        return {
+          agestaNum,
+          abjadVal,
+          abjadFallback,
+          masterSeed,
+          base10Rate,
+          rae44,
+          rae336,
+          freqHz,
+          spokeAngles,
+        };
+      }
+
+      // Navigation Tabs
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.tab;
+          document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".view-section").forEach((sec) => {
+            sec.classList.toggle("active", sec.id === `view-${target}`);
+          });
+        });
+      });
+
+      // DOM Elements
+      const elPresetSelect = document.getElementById("presetSelect");
+      const elInputCode = document.getElementById("inputCode");
+      const elInputTarget = document.getElementById("inputTarget");
+      const elInputIntention = document.getElementById("inputIntention");
+      const elReadoutBox = document.getElementById("readoutBox");
+
+      const elDeviceRow = document.getElementById("deviceRow");
+      const elDeviceSelect = document.getElementById("deviceSelect");
+      const elBtnRefreshDevices = document.getElementById("btnRefreshDevices");
+
+      const elChkSchumann = document.getElementById("chkSchumann");
+      const elChkPhaseInvert = document.getElementById("chkPhaseInvert");
+      const elRangeGain = document.getElementById("rangeGain");
+      const elGainVal = document.getElementById("gainVal");
+
+      const elBtnStart = document.getElementById("btnStart");
+      const elBtnStop = document.getElementById("btnStop");
+      const elProgressFill = document.getElementById("progressFill");
+      const elPulseText = document.getElementById("pulseText");
+      const elStatusText = document.getElementById("statusText");
+
+      const elCanvas = document.getElementById("decagonCanvas");
+      const elBtnExportPng = document.getElementById("btnExportPng");
+
+      // Modal Elements
+      const elPresetModal = document.getElementById("presetModal");
+      const elBtnOpenPresetModal = document.getElementById("btnOpenPresetModal");
+      const elBtnCancelModal = document.getElementById("btnCancelModal");
+      const elBtnSaveModal = document.getElementById("btnSaveModal");
+      const elModalCat = document.getElementById("modalCat");
+      const elModalName = document.getElementById("modalName");
+      const elModalCode = document.getElementById("modalCode");
+      const elModalIntent = document.getElementById("modalIntent");
+
+      // State
+      let presets = loadPresets();
+      let audioCtx = null;
+      let isBroadcasting = false;
+      let stopRequested = false;
+      let activeSource = null;
+      let nextPulseTimer = null;
+
+      function loadPresets() {
+        try {
+          const raw = localStorage.getItem(PRESETS_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (_) {}
+        return [...DEFAULT_PRESETS];
+      }
+
+      function savePresets() {
+        try {
+          localStorage.setItem(PRESETS_STORAGE_KEY, JSON.stringify(presets));
+        } catch (_) {}
+      }
+
+      function renderPresetOptions(selectedIndex = 0) {
+        elPresetSelect.innerHTML = "";
+        presets.forEach((p, idx) => {
+          const opt = document.createElement("option");
+          opt.value = String(idx);
+          opt.textContent = `[${p.category}] ${p.name} (${p.code})`;
+          elPresetSelect.appendChild(opt);
+        });
+        if (presets.length > 0) {
+          elPresetSelect.selectedIndex = Math.min(selectedIndex, presets.length - 1);
+        }
+      }
+
+      function applySelectedPreset() {
+        const idx = parseInt(elPresetSelect.value, 10);
+        if (!Number.isNaN(idx) && presets[idx]) {
+          elInputCode.value = String(presets[idx].code || "520");
+          elInputIntention.value = String(presets[idx].intention || "");
+          updateAllOutputs();
+        }
+      }
+
+      function renderDecagonOnCanvas(canvas, metrics, sizePx) {
+        canvas.width = sizePx;
+        canvas.height = sizePx;
+        const ctx = canvas.getContext("2d");
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, sizePx, sizePx);
+
+        const cx = sizePx / 2;
+        const cy = sizePx / 2;
+        const scale = sizePx / 2.6;
+        const toX = (x) => cx + x * scale;
+        const toY = (y) => cy - y * scale;
+
+        // Outer & Inner Double Decagon (10-sided polygons)
+        const decSpecs = [
+          { radius: 1.0, lw: sizePx * 0.0045 },
+          { radius: 0.88, lw: sizePx * 0.0032 },
+        ];
+        for (const spec of decSpecs) {
+          ctx.beginPath();
+          for (let i = 0; i <= 10; i++) {
+            const ang = (i / 10) * 2 * Math.PI;
+            const px = toX(spec.radius * Math.cos(ang));
+            const py = toY(spec.radius * Math.sin(ang));
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.strokeStyle = "#111111";
+          ctx.lineWidth = spec.lw;
+          ctx.stroke();
+        }
+
+        // Subtle 24-sector reference ticks around inner ring
+        ctx.strokeStyle = "#888888";
+        ctx.lineWidth = Math.max(1, sizePx * 0.0015);
+        for (let s = 0; s < 24; s++) {
+          const ang = (s / 24.0) * 2 * Math.PI;
+          ctx.beginPath();
+          ctx.moveTo(toX(0.83 * Math.cos(ang)), toY(0.83 * Math.sin(ang)));
+          ctx.lineTo(toX(0.88 * Math.cos(ang)), toY(0.88 * Math.sin(ang)));
+          ctx.stroke();
+        }
+
+        // 7 Deterministic Malcolm Rae Ratio Spokes
+        ctx.strokeStyle = "#000000";
+        ctx.lineWidth = sizePx * 0.0042;
+        ctx.lineCap = "round";
+        for (const ang of metrics.spokeAngles) {
+          ctx.beginPath();
+          ctx.moveTo(toX(0.25 * Math.cos(ang)), toY(0.25 * Math.sin(ang)));
+          ctx.lineTo(toX(0.85 * Math.cos(ang)), toY(0.85 * Math.sin(ang)));
+          ctx.stroke();
+        }
+
+        // Center Witness Well Circle (r = 0.25)
+        ctx.beginPath();
+        ctx.arc(cx, cy, 0.25 * scale, 0, 2 * Math.PI);
+        ctx.strokeStyle = "#111111";
+        ctx.lineWidth = sizePx * 0.0034;
+        ctx.stroke();
+
+        // Center Agesta Code
+        ctx.fillStyle = "#111111";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = `bold ${Math.round(sizePx * 0.042)}px "Segoe UI", sans-serif`;
+        ctx.fillText(String(metrics.agestaNum), cx, cy);
+
+        // Header Typography
+        let titleTxt = elInputIntention.value.trim() || "Kavanah Scalar Broadcast";
+        if (titleTxt.length > 42) titleTxt = titleTxt.slice(0, 39) + "...";
+
+        const targetTxt = elInputTarget.value.trim();
+        let line2 = `Code: ${metrics.agestaNum}  |  Abjad: ${metrics.abjadVal}`;
+        if (targetTxt) line2 += `  |  Target: ${targetTxt}`;
+
+        ctx.font = `bold ${Math.round(sizePx * 0.025)}px "Segoe UI", sans-serif`;
+        ctx.fillText(titleTxt, cx, toY(1.18));
+        ctx.fillText(line2, cx, toY(1.10));
+
+        // Footer Typography
+        const footerLine = `B10: ${metrics.base10Rate}  |  Rae-44: ${metrics.rae44}  |  Rae-336: ${metrics.rae336}  |  ${metrics.freqHz.toFixed(1)} Hz`;
+        ctx.font = `${Math.round(sizePx * 0.022)}px Consolas, ui-monospace, monospace`;
+        ctx.fillText(footerLine, cx, toY(-1.14));
+      }
+
+      function updateAllOutputs() {
+        const metrics = computeRadionicMetrics(
+          elInputCode.value,
+          elInputTarget.value,
+          elInputIntention.value
+        );
+
+        const abjadTag = metrics.abjadFallback
+          ? `${metrics.abjadVal} (SHA-256 Seed)`
+          : `${metrics.abjadVal} (Abjad Qamari)`;
+
+        const schumannLabel = elChkSchumann.checked ? "+ 7.83 Hz Schumann AM" : "Pure Carrier";
+
+        elReadoutBox.textContent =
+          `Agesta Code   : ${metrics.agestaNum}\n` +
+          `Target Value  : ${abjadTag}\n` +
+          `Master Seed   : ${metrics.masterSeed}\n` +
+          `Base-10 Rate  : ${metrics.base10Rate}  (MK12 / Dials)\n` +
+          `Rae Scales    : Base-44 = ${metrics.rae44}  |  Base-336 = ${metrics.rae336}\n` +
+          `Carrier Freq  : ${metrics.freqHz.toFixed(2)} Hz  (${schumannLabel})`;
+
+        renderDecagonOnCanvas(elCanvas, metrics, 900);
+      }
+
+      function exportCardPng() {
+        const metrics = computeRadionicMetrics(
+          elInputCode.value,
+          elInputTarget.value,
+          elInputIntention.value
+        );
+        const exportCanvas = document.createElement("canvas");
+        renderDecagonOnCanvas(exportCanvas, metrics, 1500);
+
+        exportCanvas.toBlob((blob) => {
+          if (!blob) return;
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `kavanah_card_${metrics.agestaNum}_rae${metrics.rae336}.png`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          setStatus(`Exported 300 DPI card: ${a.download}`, false);
+        }, "image/png");
+      }
+
+      async function populateOutputDevices() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices || !("setSinkId" in AudioContext.prototype)) {
+          return;
+        }
+        try {
+          const devices = await navigator.mediaDevices.enumerateDevices();
+          const outputs = devices.filter((d) => d.kind === "audiooutput");
+          if (outputs.length > 0) {
+            elDeviceRow.style.display = "flex";
+            elDeviceSelect.innerHTML = "";
+            outputs.forEach((d, idx) => {
+              const opt = document.createElement("option");
+              opt.value = d.deviceId;
+              opt.textContent = d.label || `Audio Output ${idx + 1}`;
+              elDeviceSelect.appendChild(opt);
+            });
+          }
+        } catch (_) {}
+      }
+
+      function setStatus(msg, isActive) {
+        elStatusText.textContent = msg;
+        elStatusText.classList.toggle("active", Boolean(isActive));
+      }
+
+      function synthesizePulseBuffer(ctx, freqHz, useSchumann, phaseInvert, gain) {
+        const sampleRate = ctx.sampleRate;
+        const tOn = 0.60;
+        const nOn = Math.floor(sampleRate * tOn);
+        const buffer = ctx.createBuffer(2, nOn, sampleRate);
+        const left = buffer.getChannelData(0);
+        const right = buffer.getChannelData(1);
+
+        const fadeSamples = Math.floor(sampleRate * 0.02);
+
+        for (let i = 0; i < nOn; i++) {
+          const t = i / sampleRate;
+          let sig = Math.sin(2.0 * Math.PI * freqHz * t);
+
+          if (useSchumann) {
+            const schumannEnv = 0.5 + 0.5 * Math.sin(2.0 * Math.PI * 7.83 * t);
+            sig *= schumannEnv;
+          }
+
+          if (fadeSamples > 0 && nOn > 2 * fadeSamples) {
+            if (i < fadeSamples) {
+              sig *= 0.5 * (1.0 - Math.cos((Math.PI * i) / fadeSamples));
+            } else if (i >= nOn - fadeSamples) {
+              const j = nOn - 1 - i;
+              sig *= 0.5 * (1.0 - Math.cos((Math.PI * j) / fadeSamples));
+            }
+          }
+
+          const val = gain * sig;
+          left[i] = val;
+          right[i] = phaseInvert ? -val : val;
+        }
+
+        return buffer;
+      }
+
+      async function startBroadcast() {
+        if (isBroadcasting) return;
+
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) {
+          setStatus("Web Audio API is not supported in this browser.", false);
+          return;
+        }
+
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === "suspended") {
+          await audioCtx.resume();
+        }
+
+        if (elDeviceRow.style.display !== "none" && typeof audioCtx.setSinkId === "function" && elDeviceSelect.value) {
+          try {
+            await audioCtx.setSinkId(elDeviceSelect.value);
+          } catch (_) {}
+        }
+
+        const metrics = computeRadionicMetrics(
+          elInputCode.value,
+          elInputTarget.value,
+          elInputIntention.value
+        );
+
+        const useSchumann = elChkSchumann.checked;
+        const phaseInvert = elChkPhaseInvert.checked;
+        const gain = parseFloat(elRangeGain.value) || 0.75;
+        const pulseBuffer = synthesizePulseBuffer(audioCtx, metrics.freqHz, useSchumann, phaseInvert, gain);
+
+        isBroadcasting = true;
+        stopRequested = false;
+        elBtnStart.disabled = true;
+        elBtnStop.disabled = false;
+        elProgressFill.style.width = "0%";
+        elPulseText.textContent = "Pulse: 0 / 45";
+        setStatus(`Broadcasting ${metrics.freqHz.toFixed(2)} Hz (${audioCtx.sampleRate} Hz Web Audio)...`, true);
+
+        let pulseNum = 0;
+
+        const runNextPulse = () => {
+          if (stopRequested || pulseNum >= 45) {
+            finishBroadcast(stopRequested);
+            return;
+          }
+
+          pulseNum += 1;
+          const src = audioCtx.createBufferSource();
+          src.buffer = pulseBuffer;
+          src.connect(audioCtx.destination);
+          activeSource = src;
+
+          src.onended = () => {
+            activeSource = null;
+            elPulseText.textContent = `Pulse: ${pulseNum} / 45`;
+            elProgressFill.style.width = `${(pulseNum / 45) * 100}%`;
+
+            if (stopRequested) {
+              finishBroadcast(true);
+              return;
+            }
+            if (pulseNum >= 45) {
+              finishBroadcast(false);
+              return;
+            }
+            nextPulseTimer = setTimeout(runNextPulse, 250);
+          };
+
+          src.start();
+        };
+
+        runNextPulse();
+      }
+
+      function stopBroadcast() {
+        if (!isBroadcasting) return;
+        stopRequested = true;
+        setStatus("Stopping broadcast...", false);
+        if (nextPulseTimer) {
+          clearTimeout(nextPulseTimer);
+          nextPulseTimer = null;
+          finishBroadcast(true);
+          return;
+        }
+        if (activeSource) {
+          try {
+            activeSource.stop();
+          } catch (_) {}
+        }
+      }
+
+      function finishBroadcast(wasStopped) {
+        isBroadcasting = false;
+        stopRequested = false;
+        activeSource = null;
+        if (nextPulseTimer) {
+          clearTimeout(nextPulseTimer);
+          nextPulseTimer = null;
+        }
+        elBtnStart.disabled = false;
+        elBtnStop.disabled = true;
+        if (wasStopped) {
+          setStatus("Broadcast stopped by user.", false);
+        } else {
+          setStatus("Completed 45-Pulse Agesta Scalar Transmission.", false);
+        }
+      }
+
+      // Event Listeners
+      elPresetSelect.addEventListener("change", applySelectedPreset);
+      elInputCode.addEventListener("input", updateAllOutputs);
+      elInputTarget.addEventListener("input", updateAllOutputs);
+      elInputIntention.addEventListener("input", updateAllOutputs);
+      elChkSchumann.addEventListener("change", updateAllOutputs);
+
+      elRangeGain.addEventListener("input", () => {
+        elGainVal.textContent = parseFloat(elRangeGain.value).toFixed(2);
+      });
+
+      elBtnStart.addEventListener("click", startBroadcast);
+      elBtnStop.addEventListener("click", stopBroadcast);
+      elBtnExportPng.addEventListener("click", exportCardPng);
+      elBtnRefreshDevices.addEventListener("click", populateOutputDevices);
+
+      // Modal Listeners
+      elBtnOpenPresetModal.addEventListener("click", () => {
+        elModalCat.value = "Custom Presets";
+        elModalName.value = elInputIntention.value.trim().slice(0, 32) || "My Custom Rate";
+        elModalCode.value = elInputCode.value;
+        elModalIntent.value = elInputIntention.value;
+        elPresetModal.classList.add("open");
+      });
+
+      elBtnCancelModal.addEventListener("click", () => {
+        elPresetModal.classList.remove("open");
+      });
+
+      elPresetModal.addEventListener("click", (e) => {
+        if (e.target === elPresetModal) elPresetModal.classList.remove("open");
+      });
+
+      elBtnSaveModal.addEventListener("click", () => {
+        const item = {
+          category: elModalCat.value.trim() || "Custom",
+          name: elModalName.value.trim() || "Unnamed Preset",
+          code: elModalCode.value.trim() || "520",
+          intention: elModalIntent.value.trim(),
+        };
+        presets.push(item);
+        savePresets();
+        renderPresetOptions(presets.length - 1);
+        elPresetModal.classList.remove("open");
+        setStatus(`Saved preset: ${item.name}`, false);
+      });
+
+      // Init
+      renderPresetOptions(0);
+      applySelectedPreset();
+      populateOutputDevices();
+    })();
+  </script>
+</body>
+</html>
