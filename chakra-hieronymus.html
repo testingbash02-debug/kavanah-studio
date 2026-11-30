@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chakra &amp; Hieronymus Radionic Studio — GitHub Pages</title>
+  <style>
+    :root {
+      --bg: #12151b;
+      --surface: #1b202a;
+      --surface-2: #242b38;
+      --accent: #00f5d4;
+      --accent-2: #7b61ff;
+      --danger: #ff4d6d;
+      --text: #eef2f7;
+      --muted: #9aa6b8;
+      --border: #313a4b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      line-height: 1.45;
+    }
+    .wrap {
+      max-width: 940px;
+      margin: 0 auto;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: flex-start;
+      margin-bottom: 10px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+    header p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 760px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 10px;
+    }
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .check-item input[type="checkbox"] {
+      width: auto;
+      accent-color: var(--accent);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    button {
+      padding: 9px 14px;
+      border-radius: 7px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-start { background: var(--accent); color: #061311; flex: 1; }
+    .btn-stop { background: var(--danger); color: #fff; flex: 1; }
+    .btn-alt { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .save-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: end;
+      margin-top: 10px;
+    }
+    .rub-plate {
+      height: 105px;
+      border-radius: 8px;
+      border: 2px solid var(--accent);
+      background: #10141c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      user-select: none;
+      touch-action: none;
+      margin-top: 10px;
+      transition: background 0.12s ease;
+    }
+    .rub-plate.stick {
+      background: #073838;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    canvas {
+      width: 100%;
+      height: 160px;
+      display: block;
+      background: #10141c;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .status-bar {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .table-box {
+      max-height: 210px;
+      overflow: auto;
+      margin-top: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+    }
+    th { background: var(--surface-2); color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <a href="index.html" class="back-link">← Back to Kavanah Studio</a>
+    </div>
+    <header>
+      <h1>Chakra &amp; Hieronymus Radionic Studio</h1>
+      <p>Static Web Audio, Eloptic Rate Dials &amp; Rub Plate Suite for GitHub Pages</p>
+    </header>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">1. Target &amp; Witness</div>
+        <label for="witnessInput">Subject / Witness / Intention Label</label>
+        <input id="witnessInput" type="text" value="Chakra &amp; Eloptic Session" />
+        <label for="notesInput" style="margin-top: 10px;">Session Notes (Optional)</label>
+        <input id="notesInput" type="text" placeholder="e.g., Heart chakra + dial rates, moderate output" />
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Chakra &amp; Harmonic Presets</div>
+        <label for="presetSelect">Select Preset</label>
+        <select id="presetSelect"></select>
+
+        <div class="save-row">
+          <div>
+            <label for="presetNameInput">Save Current Settings as Preset</label>
+            <input id="presetNameInput" type="text" placeholder="Custom Preset Name" />
+          </div>
+          <button class="btn-alt" type="button" onclick="savePreset()">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">3. Hieronymus Eloptic Dials (0–100) &amp; Rub Plate</div>
+      <div class="grid-4">
+        <div>
+          <label for="dial1">Eloptic Dial 1</label>
+          <input id="dial1" type="number" min="0" max="100" value="24" oninput="updateRateSummary()" />
+        </div>
+        <div>
+          <label for="dial2">Eloptic Dial 2</label>
+          <input id="dial2" type="number" min="0" max="100" value="58" oninput="updateRateSummary()" />
+        </div>
+        <div>
+          <label for="dial3">Eloptic Dial 3</label>
+          <input id="dial3" type="number" min="0" max="100" value="37" oninput="updateRateSummary()" />
+        </div>
+        <div>
+          <label for="dial4">Eloptic Dial 4</label>
+          <input id="dial4" type="number" min="0" max="100" value="72" oninput="updateRateSummary()" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-alt" type="button" onclick="randomizeDials()">Randomize Dials</button>
+        <button class="btn-alt" type="button" onclick="resetDials()">Zero Dials</button>
+      </div>
+
+      <div id="rubPlate" class="rub-plate" onpointermove="handleRubPlate(event)">
+        Move pointer or slide finger across the virtual Rub Plate to test Eloptic rate resonance
+      </div>
+      <div class="status-bar">
+        <span id="rateCodeText">Rate Code: 24-58-37-72 (Sum: 191)</span>
+        <span id="thresholdText">Resonance Modulus: —</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">4. Sweep &amp; Stereo Signal Parameters</div>
+      <div class="grid-3">
+        <div>
+          <label for="startFreq">Start Frequency (Hz)</label>
+          <input id="startFreq" type="number" step="0.01" min="0.1" value="256" />
+        </div>
+        <div>
+          <label for="stopFreq">Stop Frequency (Hz)</label>
+          <input id="stopFreq" type="number" step="0.01" min="0.1" value="396" />
+        </div>
+        <div>
+          <label for="stepFreq">Step Size (Hz)</label>
+          <input id="stepFreq" type="number" step="0.01" min="0.01" value="14" />
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 10px;">
+        <div>
+          <label for="stepSec">Step Duration (sec)</label>
+          <input id="stepSec" type="number" step="0.1" min="0.1" value="0.5" />
+        </div>
+        <div>
+          <label for="gainLevel">Output Amplitude (0.05 – 0.40)</label>
+          <input id="gainLevel" type="number" step="0.01" min="0.05" max="0.4" value="0.18" />
+        </div>
+        <div>
+          <label for="sampleRateSelect">Audio Sample Rate</label>
+          <select id="sampleRateSelect">
+            <option value="44100" selected>44100 Hz</option>
+            <option value="48000">48000 Hz</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="checks">
+        <label class="check-item">
+          <input id="phaseInvertCheck" type="checkbox" checked />
+          <span>180° Stereo Phase Inversion (Right = -Left)</span>
+        </label>
+        <label class="check-item">
+          <input id="schumannCheck" type="checkbox" />
+          <span>Modulate with 7.83 Hz Schumann Carrier</span>
+        </label>
+      </div>
+
+      <div class="btn-row">
+        <button id="startBtn" class="btn-start" type="button" onclick="startSession()">Start Sweep &amp; Log</button>
+        <button class="btn-stop" type="button" onclick="stopSession()">Stop</button>
+        <button class="btn-alt" type="button" onclick="exportPresets()">Export presets.json</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">5. Live Waveform Monitor</div>
+      <canvas id="scopeCanvas" width="880" height="160"></canvas>
+      <div class="status-bar">
+        <span id="statusText">Idle — Ready to generate audio</span>
+        <span id="activeFreqText">Active: — Hz</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">6. Session Log (<span id="logCount">0</span>)</div>
+      <div class="btn-row" style="margin-top: 0;">
+        <button class="btn-alt" type="button" onclick="exportCSV()">Download session_logs.csv</button>
+        <button class="btn-alt" type="button" onclick="clearLogs()">Clear Logs</button>
+      </div>
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Witness</th>
+              <th>Preset</th>
+              <th>Range (Hz)</th>
+              <th>Eloptic Rates</th>
+              <th>Phase 180°</th>
+              <th>7.83 Hz</th>
+            </tr>
+          </thead>
+          <tbody id="logTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_PRESETS = "chakra_hieronymus_presets_v1";
+    const STORAGE_LOGS = "chakra_hieronymus_logs_v1";
+
+    // [startHz, stopHz, stepHz, durationSec, [d1, d2, d3, d4]]
+    const DEFAULT_PRESETS = {
+      "Root / Muladhara (256 – 396 Hz)": [256, 396, 14, 0.5, [24, 58, 37, 72]],
+      "Sacral / Svadhishthana (288 – 417 Hz)": [288, 417, 12.9, 0.5, [31, 44, 62, 19]],
+      "Solar Plexus / Manipura (320 – 528 Hz)": [320, 528, 20.8, 0.5, [52, 28, 81, 45]],
+      "Heart / Anahata (341.3 – 639 Hz)": [341.3, 639, 29.77, 0.5, [63, 74, 29, 55]],
+      "Throat / Vishuddha (384 – 741 Hz)": [384, 741, 35.7, 0.5, [47, 83, 18, 66]],
+      "Third Eye / Ajna (426.7 – 852 Hz)": [426.7, 852, 42.53, 0.5, [85, 36, 91, 27]],
+      "Crown / Sahasrara (480 – 963 Hz)": [480, 963, 48.3, 0.5, [90, 64, 48, 88]],
+      "Full 7-Chakra Sweep (256 – 963 Hz)": [256, 963, 25, 0.35, [50, 50, 50, 50]],
+      "Schumann Earth Anchor (7.83 Hz)": [7.83, 7.83, 1, 2.0, [7, 83, 14, 29]]
+    };
+
+    let presets = JSON.parse(localStorage.getItem(STORAGE_PRESETS)) || DEFAULT_PRESETS;
+    let logs = JSON.parse(localStorage.getItem(STORAGE_LOGS)) || [];
+    let audioCtx = null;
+    let running = false;
+    let animId = null;
+    let currentFreqDisplay = 0;
+
+    function getDials() {
+      return [1, 2, 3, 4].map((n) => {
+        const val = parseInt(document.getElementById("dial" + n).value, 10);
+        return Number.isNaN(val) ? 0 : Math.min(100, Math.max(0, val));
+      });
+    }
+
+    function setDials(arr) {
+      [1, 2, 3, 4].forEach((n, idx) => {
+        document.getElementById("dial" + n).value = arr[idx] ?? 0;
+      });
+      updateRateSummary();
+    }
+
+    function randomizeDials() {
+      setDials([0, 0, 0, 0].map(() => Math.floor(Math.random() * 101)));
+    }
+
+    function resetDials() {
+      setDials([0, 0, 0, 0]);
+    }
+
+    function updateRateSummary() {
+      const d = getDials();
+      const total = d.reduce((a, b) => a + b, 0);
+      const mod = total % 37;
+      document.getElementById("rateCodeText").textContent = `Rate Code: ${d.join("-")} (Sum: ${total})`;
+      document.getElementById("thresholdText").textContent = `Resonance Modulus: ${mod}`;
+    }
+
+    function handleRubPlate(e) {
+      const d = getDials();
+      const threshold = d.reduce((a, b) => a + b, 0) % 37;
+      const plate = document.getElementById("rubPlate");
+      const rect = plate.getBoundingClientRect();
+      const ox = Math.round(e.clientX - rect.left);
+      const oy = Math.round(e.clientY - rect.top);
+      const hit = (ox + oy) % 37 === threshold;
+
+      if (hit) {
+        plate.classList.add("stick");
+        plate.textContent = `STICK / RESONANCE TRIGGER — Rate ${d.join("-")} (Mod ${threshold})`;
+      } else {
+        plate.classList.remove("stick");
+        plate.textContent = "Scanning eloptic field... move pointer across plate";
+      }
+    }
+
+    function loadPresetDropdown() {
+      const sel = document.getElementById("presetSelect");
+      sel.innerHTML = "";
+      Object.keys(presets).forEach((name) => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        sel.appendChild(opt);
+      });
+      applyPreset();
+    }
+
+    function applyPreset() {
+      const name = document.getElementById("presetSelect").value;
+      const cfg = presets[name];
+      if (!cfg) return;
+      document.getElementById("startFreq").value = cfg[0];
+      document.getElementById("stopFreq").value = cfg[1];
+      document.getElementById("stepFreq").value = cfg[2];
+      document.getElementById("stepSec").value = cfg[3];
+      if (Array.isArray(cfg[4])) setDials(cfg[4]);
+    }
+
+    function savePreset() {
+      const name = document.getElementById("presetNameInput").value.trim();
+      const s = parseFloat(document.getElementById("startFreq").value);
+      const e = parseFloat(document.getElementById("stopFreq").value);
+      const st = parseFloat(document.getElementById("stepFreq").value);
+      const dur = parseFloat(document.getElementById("stepSec").value);
+      const dials = getDials();
+
+      if (!name) return alert("Please enter a preset name.");
+      if ([s, e, st, dur].some(Number.isNaN) || dur <= 0) {
+        return alert("Please enter valid positive numbers.");
+      }
+      presets[name] = [s, e, st, dur, dials];
+      localStorage.setItem(STORAGE_PRESETS, JSON.stringify(presets));
+      document.getElementById("presetNameInput").value = "";
+      loadPresetDropdown();
+      document.getElementById("presetSelect").value = name;
+      applyPreset();
+    }
+
+    function drawScope(freq, phaseInvert, schumann) {
+      const canvas = document.getElementById("scopeCanvas");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.strokeStyle = "#293244";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, h / 2);
+      ctx.lineTo(w, h / 2);
+      ctx.stroke();
+
+      const nowSec = performance.now() / 1000;
+      const visualCycles = Math.max(1.5, Math.min(12, freq / 60));
+
+      ctx.strokeStyle = "#00f5d4";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let x = 0; x < w; x++) {
+        const u = x / w;
+        const mod = schumann ? (0.7 + 0.3 * Math.sin(2 * Math.PI * (nowSec * 2 + u * 2))) : 1;
+        const yVal = Math.sin(2 * Math.PI * visualCycles * u + nowSec * 6) * mod;
+        const py = h / 2 - yVal * (h * 0.34);
+        if (x === 0) ctx.moveTo(x, py);
+        else ctx.lineTo(x, py);
+      }
+      ctx.stroke();
+
+      ctx.strokeStyle = phaseInvert ? "#ff4d6d" : "#7b61ff";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      for (let x = 0; x < w; x++) {
+        const u = x / w;
+        const mod = schumann ? (0.7 + 0.3 * Math.sin(2 * Math.PI * (nowSec * 2 + u * 2))) : 1;
+        const sign = phaseInvert ? -1 : 1;
+        const yVal = sign * Math.sin(2 * Math.PI * visualCycles * u + nowSec * 6) * mod;
+        const py = h / 2 - yVal * (h * 0.34);
+        if (x === 0) ctx.moveTo(x, py);
+        else ctx.lineTo(x, py);
+      }
+      ctx.stroke();
+    }
+
+    function startScopeLoop() {
+      cancelAnimationFrame(animId);
+      const stepFrame = () => {
+        const inv = document.getElementById("phaseInvertCheck").checked;
+        const sch = document.getElementById("schumannCheck").checked;
+        drawScope(currentFreqDisplay || 256, inv, sch);
+        if (running) animId = requestAnimationFrame(stepFrame);
+      };
+      animId = requestAnimationFrame(stepFrame);
+    }
+
+    async function playStepBuffer(freq, durationSec, amp, sampleRate, phaseInvert, schumann) {
+      if (!audioCtx || audioCtx.sampleRate !== sampleRate) {
+        if (audioCtx) await audioCtx.close();
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate });
+      }
+      if (audioCtx.state === "suspended") await audioCtx.resume();
+
+      const length = Math.max(1, Math.floor(sampleRate * durationSec));
+      const buffer = audioCtx.createBuffer(2, length, sampleRate);
+      const left = buffer.getChannelData(0);
+      const right = buffer.getChannelData(1);
+
+      for (let i = 0; i < length; i++) {
+        const t = i / sampleRate;
+        let sample = amp * Math.sin(2 * Math.PI * freq * t);
+        if (schumann) {
+          const env = 0.75 + 0.25 * Math.sin(2 * Math.PI * 7.83 * t);
+          sample *= env;
+        }
+        left[i] = sample;
+        right[i] = phaseInvert ? -sample : sample;
+      }
+
+      return new Promise((resolve) => {
+        const src = audioCtx.createBufferSource();
+        src.buffer = buffer;
+        src.connect(audioCtx.destination);
+        src.onended = resolve;
+        src.start();
+      });
+    }
+
+    function recordLog(witness, preset, start, stop, dials, phaseInvert, schumann) {
+      logs.unshift({
+        ts: new Date().toISOString().replace("T", " ").slice(0, 19),
+        witness,
+        preset,
+        range: `${start} - ${stop} Hz`,
+        rates: dials.join("-"),
+        phase: phaseInvert ? "Yes (R=-L)" : "No",
+        schumann: schumann ? "7.83 Hz" : "Off"
+      });
+      localStorage.setItem(STORAGE_LOGS, JSON.stringify(logs));
+      renderLogs();
+    }
+
+    function renderLogs() {
+      const tbody = document.getElementById("logTableBody");
+      document.getElementById("logCount").textContent = logs.length;
+      tbody.innerHTML = logs.map((r) => `
+        <tr>
+          <td>${esc(r.ts)}</td>
+          <td>${esc(r.witness)}</td>
+          <td>${esc(r.preset)}</td>
+          <td>${esc(r.range)}</td>
+          <td>${esc(r.rates)}</td>
+          <td>${esc(r.phase)}</td>
+          <td>${esc(r.schumann)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function esc(v) {
+      return String(v).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    async function startSession() {
+      if (running) return;
+      const start = parseFloat(document.getElementById("startFreq").value);
+      const stop = parseFloat(document.getElementById("stopFreq").value);
+      const step = parseFloat(document.getElementById("stepFreq").value);
+      const dur = parseFloat(document.getElementById("stepSec").value);
+      const amp = Math.min(0.4, Math.max(0.01, parseFloat(document.getElementById("gainLevel").value) || 0.18));
+      const sr = parseInt(document.getElementById("sampleRateSelect").value, 10);
+      const phaseInvert = document.getElementById("phaseInvertCheck").checked;
+      const schumann = document.getElementById("schumannCheck").checked;
+      const witness = document.getElementById("witnessInput").value.trim() || "Unspecified";
+      const preset = document.getElementById("presetSelect").value;
+      const dials = getDials();
+
+      if ([start, stop, step, dur].some(Number.isNaN) || dur <= 0) {
+        return alert("Enter valid numeric frequency and duration values.");
+      }
+      if (stop > start && step <= 0) {
+        return alert("Step size must be greater than 0 when stop > start.");
+      }
+
+      running = true;
+      document.getElementById("startBtn").textContent = "Running...";
+      document.getElementById("statusText").textContent = "Session active";
+      recordLog(witness, preset, start, stop, dials, phaseInvert, schumann);
+      startScopeLoop();
+
+      if (Math.abs(stop - start) < 1e-9 || step <= 0) {
+        while (running) {
+          currentFreqDisplay = Number(start.toFixed(2));
+          document.getElementById("activeFreqText").textContent = `Active: ${currentFreqDisplay} Hz`;
+          await playStepBuffer(currentFreqDisplay, dur, amp, sr, phaseInvert, schumann);
+        }
+      } else {
+        const dir = stop >= start ? 1 : -1;
+        const absStep = Math.abs(step);
+        for (let f = start; (dir > 0 ? f <= stop + 1e-9 : f >= stop - 1e-9); f += dir * absStep) {
+          if (!running) break;
+          currentFreqDisplay = Number(f.toFixed(2));
+          document.getElementById("activeFreqText").textContent = `Active: ${currentFreqDisplay} Hz`;
+          await playStepBuffer(currentFreqDisplay, dur, amp, sr, phaseInvert, schumann);
+        }
+      }
+
+      stopSession(running ? "Completed" : "Stopped by user");
+    }
+
+    function stopSession(label = "Stopped") {
+      running = false;
+      cancelAnimationFrame(animId);
+      document.getElementById("startBtn").textContent = "Start Sweep & Log";
+      document.getElementById("statusText").textContent = label;
+      document.getElementById("activeFreqText").textContent = "Active: — Hz";
+      drawScope(currentFreqDisplay || 256, document.getElementById("phaseInvertCheck").checked, document.getElementById("schumannCheck").checked);
+    }
+
+    function triggerDownload(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportPresets() {
+      triggerDownload("presets.json", JSON.stringify(presets, null, 2), "application/json");
+    }
+
+    function exportCSV() {
+      const headers = ["Timestamp", "Witness", "Preset", "Range_Hz", "Eloptic_Rates", "Phase_180", "Schumann_7_83Hz"];
+      const lines = logs.map((r) => [r.ts, r.witness, r.preset, r.range, r.rates, r.phase, r.schumann]
+        .map((val) => `"${String(val).replace(/"/g, '""')}"`).join(","));
+      triggerDownload("session_logs.csv", [headers.join(","), ...lines].join("\n"), "text/csv");
+    }
+
+    function clearLogs() {
+      logs = [];
+      localStorage.removeItem(STORAGE_LOGS);
+      renderLogs();
+    }
+
+    document.getElementById("presetSelect").addEventListener("change", applyPreset);
+    loadPresetDropdown();
+    updateRateSummary();
+    renderLogs();
+    drawScope(256, true, false);
+  </script>
+</body>
+</html>
