@@ -63,7 +63,8 @@
     }
 
     .nav-tabs {
-      display: inline-flex;
+      display: flex;
+      flex-wrap: wrap;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -73,15 +74,21 @@
 
     .nav-tab {
       min-height: 40px;
-      padding: 8px 16px;
+      padding: 8px 14px;
       border: none;
       border-radius: 7px;
       background: transparent;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s, color 0.15s;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 12px; }
+      .nav-tabs { width: 100%; }
+      .nav-tab { flex: 1 1 auto; text-align: center; font-size: 0.84rem; padding: 8px 10px; }
     }
 
     .nav-tab.active {

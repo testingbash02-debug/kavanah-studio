@@ -3,145 +3,241 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Chakra &amp; Hieronymus Radionic Studio — GitHub Pages</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Chakra &amp; Hieronymus Radionic Studio</title>
   <style>
     :root {
-      --bg: #12151b;
-      --surface: #1b202a;
-      --surface-2: #242b38;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #162032;
       --accent: #00f5d4;
-      --accent-2: #7b61ff;
+      --accent-2: #38bdf8;
       --danger: #ff4d6d;
-      --text: #eef2f7;
-      --muted: #9aa6b8;
-      --border: #313a4b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --radius: 12px;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 20px;
-      line-height: 1.45;
+      padding: 16px;
+      line-height: 1.5;
     }
+
     .wrap {
-      max-width: 940px;
+      max-width: 1020px;
       margin: 0 auto;
     }
-    .top-bar {
+
+    .app-header {
       display: flex;
-      justify-content: flex-start;
-      margin-bottom: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
     }
-    .back-link {
-      display: inline-flex;
+
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .header-left h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      color: var(--accent);
+      line-height: 1.25;
+    }
+
+    .header-left p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      padding: 7px 12px;
-      border-radius: 7px;
       background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
+      border-radius: 10px;
+      padding: 4px;
     }
-    header {
-      text-align: center;
-      margin-bottom: 18px;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 1.5rem;
-      color: var(--accent);
-    }
-    header p {
-      margin: 4px 0 0;
+
+    .nav-tab {
+      min-height: 40px;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, color 0.15s;
     }
+
+    .nav-tab.active {
+      background: var(--accent);
+      color: #061311;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
     }
+
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
     }
+
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
     }
+
     @media (max-width: 760px) {
-      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      body { padding: 12px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
     }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: var(--radius);
       padding: 14px 16px;
       margin-bottom: 14px;
     }
+
     .card-title {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       color: var(--accent);
-      margin-bottom: 10px;
+      margin: 0 0 10px;
     }
+
     label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
+      font-weight: 500;
     }
+
     input, select {
       width: 100%;
-      padding: 8px 10px;
-      border-radius: 6px;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
+      outline: none;
     }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
     .checks {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
-      margin-top: 10px;
+      gap: 14px;
+      margin-top: 12px;
     }
+
     .check-item {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.88rem;
+      gap: 9px;
+      font-size: 0.9rem;
       color: var(--text);
       cursor: pointer;
+      min-height: 28px;
     }
+
     .check-item input[type="checkbox"] {
-      width: auto;
+      width: 20px;
+      height: 20px;
+      min-height: 20px;
       accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
     }
+
     .btn-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       margin-top: 12px;
     }
+
     button {
-      padding: 9px 14px;
-      border-radius: 7px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 8px;
       border: none;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
-    .btn-start { background: var(--accent); color: #061311; flex: 1; }
-    .btn-stop { background: var(--danger); color: #fff; flex: 1; }
-    .btn-alt { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+
+    .btn-start {
+      background: var(--accent);
+      color: #061311;
+      flex: 1 1 180px;
+    }
+
+    .btn-stop {
+      background: var(--danger);
+      color: #fff;
+      flex: 1 1 120px;
+    }
+
+    .btn-alt {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      flex: 1 1 auto;
+    }
+
     .save-row {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -149,217 +245,355 @@
       align-items: end;
       margin-top: 10px;
     }
+
+    @media (max-width: 480px) {
+      .save-row {
+        grid-template-columns: 1fr;
+      }
+      .nav-bar {
+        width: 100%;
+      }
+      .nav-tab {
+        flex: 1 1 auto;
+        font-size: 0.84rem;
+        padding: 8px 10px;
+      }
+    }
+
     .rub-plate {
-      height: 105px;
-      border-radius: 8px;
+      min-height: 110px;
+      border-radius: 10px;
       border: 2px solid var(--accent);
-      background: #10141c;
+      background: #0b111a;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 12px;
+      padding: 14px;
       font-size: 0.92rem;
       color: var(--muted);
       user-select: none;
       touch-action: none;
-      margin-top: 10px;
+      margin-top: 12px;
       transition: background 0.12s ease;
     }
+
     .rub-plate.stick {
       background: #073838;
       color: var(--accent);
       font-weight: 600;
     }
+
     canvas {
       width: 100%;
       height: 160px;
       display: block;
-      background: #10141c;
+      background: #0b111a;
       border: 1px solid var(--border);
       border-radius: 8px;
     }
+
     .status-bar {
       margin-top: 8px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
     }
+
     .table-box {
-      max-height: 210px;
+      max-height: 240px;
       overflow: auto;
+      -webkit-overflow-scrolling: touch;
       margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
     }
+
     table {
       width: 100%;
+      min-width: 580px;
       border-collapse: collapse;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
     }
+
     th, td {
-      border: 1px solid var(--border);
-      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 10px;
       text-align: left;
+      white-space: nowrap;
     }
-    th { background: var(--surface-2); color: var(--accent); }
+
+    th {
+      background: var(--surface-2);
+      color: var(--accent);
+      position: sticky;
+      top: 0;
+    }
+
+    /* Urdu RTL Guide */
+    .urdu-rtl {
+      direction: rtl;
+      text-align: right;
+      font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Segoe UI", Tahoma, sans-serif;
+      line-height: 1.95;
+    }
+
+    .urdu-rtl .card-title {
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 1.04rem;
+    }
+
+    .guide-list {
+      margin: 0;
+      padding-right: 20px;
+      color: #cbd5e1;
+      font-size: 0.96rem;
+    }
+
+    .guide-list li {
+      margin-bottom: 8px;
+    }
+
+    .guide-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .urdu-rtl code {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      background: var(--surface-2);
+      padding: 0 6px;
+      border-radius: 4px;
+      color: var(--accent);
+      font-family: ui-monospace, monospace;
+      font-size: 0.86rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(0, 245, 212, 0.14);
+      color: var(--accent);
+      margin-left: 8px;
+    }
+
+    .warn-box {
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      color: #fde68a;
+      margin-top: 10px;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="top-bar">
-      <a href="index.html" class="back-link">← Back to Kavanah Studio</a>
-    </div>
-    <header>
-      <h1>Chakra &amp; Hieronymus Radionic Studio</h1>
-      <p>Static Web Audio, Eloptic Rate Dials &amp; Rub Plate Suite for GitHub Pages</p>
+    <header class="app-header">
+      <div class="header-left">
+        <h1>Chakra &amp; Hieronymus Radionic Studio</h1>
+        <p>Eloptic Rate Dials, Rub Plate &amp; Stereo Scalar Sweep</p>
+      </div>
+      <nav class="nav-bar" aria-label="Navigation">
+        <button type="button" class="nav-tab active" data-tab="studio">Studio</button>
+        <button type="button" class="nav-tab" data-tab="urdu">اردو گائیڈ</button>
+        <a href="index.html" class="nav-tab">← Kavanah Studio</a>
+      </nav>
     </header>
 
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-title">1. Target &amp; Witness</div>
-        <label for="witnessInput">Subject / Witness / Intention Label</label>
-        <input id="witnessInput" type="text" value="Chakra &amp; Eloptic Session" />
-        <label for="notesInput" style="margin-top: 10px;">Session Notes (Optional)</label>
-        <input id="notesInput" type="text" placeholder="e.g., Heart chakra + dial rates, moderate output" />
-      </div>
+    <!-- STUDIO VIEW -->
+    <section id="view-studio" class="view-section active">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">1. Target &amp; Witness</h2>
+          <label for="witnessInput">Subject / Witness / Intention Label</label>
+          <input id="witnessInput" type="text" dir="auto" value="Chakra &amp; Eloptic Session" />
+          <label for="notesInput" style="margin-top: 10px;">Session Notes (Optional)</label>
+          <input id="notesInput" type="text" dir="auto" placeholder="e.g., Heart chakra + dial rates, moderate output" />
+        </div>
 
-      <div class="card">
-        <div class="card-title">2. Chakra &amp; Harmonic Presets</div>
-        <label for="presetSelect">Select Preset</label>
-        <select id="presetSelect"></select>
+        <div class="card">
+          <h2 class="card-title">2. Chakra &amp; Harmonic Presets</h2>
+          <label for="presetSelect">Select Preset</label>
+          <select id="presetSelect"></select>
 
-        <div class="save-row">
-          <div>
-            <label for="presetNameInput">Save Current Settings as Preset</label>
-            <input id="presetNameInput" type="text" placeholder="Custom Preset Name" />
+          <div class="save-row">
+            <div>
+              <label for="presetNameInput">Save Current Settings as Preset</label>
+              <input id="presetNameInput" type="text" dir="auto" placeholder="Custom Preset Name" />
+            </div>
+            <button class="btn-alt" type="button" onclick="savePreset()">Save</button>
           </div>
-          <button class="btn-alt" type="button" onclick="savePreset()">Save</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">3. Hieronymus Eloptic Dials (0–100) &amp; Rub Plate</div>
-      <div class="grid-4">
-        <div>
-          <label for="dial1">Eloptic Dial 1</label>
-          <input id="dial1" type="number" min="0" max="100" value="24" oninput="updateRateSummary()" />
-        </div>
-        <div>
-          <label for="dial2">Eloptic Dial 2</label>
-          <input id="dial2" type="number" min="0" max="100" value="58" oninput="updateRateSummary()" />
-        </div>
-        <div>
-          <label for="dial3">Eloptic Dial 3</label>
-          <input id="dial3" type="number" min="0" max="100" value="37" oninput="updateRateSummary()" />
-        </div>
-        <div>
-          <label for="dial4">Eloptic Dial 4</label>
-          <input id="dial4" type="number" min="0" max="100" value="72" oninput="updateRateSummary()" />
         </div>
       </div>
 
-      <div class="btn-row">
-        <button class="btn-alt" type="button" onclick="randomizeDials()">Randomize Dials</button>
-        <button class="btn-alt" type="button" onclick="resetDials()">Zero Dials</button>
-      </div>
+      <div class="card">
+        <h2 class="card-title">3. Hieronymus Eloptic Dials (0–100) &amp; Rub Plate</h2>
+        <div class="grid-4">
+          <div>
+            <label for="dial1">Eloptic Dial 1</label>
+            <input id="dial1" type="number" inputmode="numeric" min="0" max="100" value="24" oninput="updateRateSummary()" />
+          </div>
+          <div>
+            <label for="dial2">Eloptic Dial 2</label>
+            <input id="dial2" type="number" inputmode="numeric" min="0" max="100" value="58" oninput="updateRateSummary()" />
+          </div>
+          <div>
+            <label for="dial3">Eloptic Dial 3</label>
+            <input id="dial3" type="number" inputmode="numeric" min="0" max="100" value="37" oninput="updateRateSummary()" />
+          </div>
+          <div>
+            <label for="dial4">Eloptic Dial 4</label>
+            <input id="dial4" type="number" inputmode="numeric" min="0" max="100" value="72" oninput="updateRateSummary()" />
+          </div>
+        </div>
 
-      <div id="rubPlate" class="rub-plate" onpointermove="handleRubPlate(event)">
-        Move pointer or slide finger across the virtual Rub Plate to test Eloptic rate resonance
-      </div>
-      <div class="status-bar">
-        <span id="rateCodeText">Rate Code: 24-58-37-72 (Sum: 191)</span>
-        <span id="thresholdText">Resonance Modulus: —</span>
-      </div>
-    </div>
+        <div class="btn-row">
+          <button class="btn-alt" type="button" onclick="randomizeDials()">Randomize Dials</button>
+          <button class="btn-alt" type="button" onclick="resetDials()">Zero Dials</button>
+        </div>
 
-    <div class="card">
-      <div class="card-title">4. Sweep &amp; Stereo Signal Parameters</div>
-      <div class="grid-3">
-        <div>
-          <label for="startFreq">Start Frequency (Hz)</label>
-          <input id="startFreq" type="number" step="0.01" min="0.1" value="256" />
+        <div id="rubPlate" class="rub-plate" onpointermove="handleRubPlate(event)">
+          Slide finger or move pointer across the virtual Rub Plate to test Eloptic resonance
         </div>
-        <div>
-          <label for="stopFreq">Stop Frequency (Hz)</label>
-          <input id="stopFreq" type="number" step="0.01" min="0.1" value="396" />
-        </div>
-        <div>
-          <label for="stepFreq">Step Size (Hz)</label>
-          <input id="stepFreq" type="number" step="0.01" min="0.01" value="14" />
-        </div>
-      </div>
-
-      <div class="grid-3" style="margin-top: 10px;">
-        <div>
-          <label for="stepSec">Step Duration (sec)</label>
-          <input id="stepSec" type="number" step="0.1" min="0.1" value="0.5" />
-        </div>
-        <div>
-          <label for="gainLevel">Output Amplitude (0.05 – 0.40)</label>
-          <input id="gainLevel" type="number" step="0.01" min="0.05" max="0.4" value="0.18" />
-        </div>
-        <div>
-          <label for="sampleRateSelect">Audio Sample Rate</label>
-          <select id="sampleRateSelect">
-            <option value="44100" selected>44100 Hz</option>
-            <option value="48000">48000 Hz</option>
-          </select>
+        <div class="status-bar">
+          <span id="rateCodeText">Rate Code: 24-58-37-72 (Sum: 191)</span>
+          <span id="thresholdText">Resonance Modulus: —</span>
         </div>
       </div>
 
-      <div class="checks">
-        <label class="check-item">
-          <input id="phaseInvertCheck" type="checkbox" checked />
-          <span>180° Stereo Phase Inversion (Right = -Left)</span>
-        </label>
-        <label class="check-item">
-          <input id="schumannCheck" type="checkbox" />
-          <span>Modulate with 7.83 Hz Schumann Carrier</span>
-        </label>
+      <div class="card">
+        <h2 class="card-title">4. Sweep &amp; Stereo Signal Parameters</h2>
+        <div class="grid-3">
+          <div>
+            <label for="startFreq">Start Frequency (Hz)</label>
+            <input id="startFreq" type="number" inputmode="decimal" step="0.01" min="0.1" value="256" />
+          </div>
+          <div>
+            <label for="stopFreq">Stop Frequency (Hz)</label>
+            <input id="stopFreq" type="number" inputmode="decimal" step="0.01" min="0.1" value="396" />
+          </div>
+          <div>
+            <label for="stepFreq">Step Size (Hz)</label>
+            <input id="stepFreq" type="number" inputmode="decimal" step="0.01" min="0.01" value="14" />
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top: 10px;">
+          <div>
+            <label for="stepSec">Step Duration (sec)</label>
+            <input id="stepSec" type="number" inputmode="decimal" step="0.1" min="0.1" value="0.5" />
+          </div>
+          <div>
+            <label for="gainLevel">Output Amplitude (0.05 – 0.40)</label>
+            <input id="gainLevel" type="number" inputmode="decimal" step="0.01" min="0.05" max="0.4" value="0.18" />
+          </div>
+          <div>
+            <label for="sampleRateSelect">Audio Sample Rate</label>
+            <select id="sampleRateSelect">
+              <option value="44100" selected>44100 Hz</option>
+              <option value="48000">48000 Hz</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="checks">
+          <label class="check-item">
+            <input id="phaseInvertCheck" type="checkbox" checked />
+            <span>180° Stereo Phase Inversion (Right = -Left)</span>
+          </label>
+          <label class="check-item">
+            <input id="schumannCheck" type="checkbox" />
+            <span>Modulate with 7.83 Hz Schumann Carrier</span>
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button id="startBtn" class="btn-start" type="button" onclick="startSession()">▶ Start Sweep &amp; Log</button>
+          <button class="btn-stop" type="button" onclick="stopSession()">■ Stop</button>
+          <button class="btn-alt" type="button" onclick="exportPresets()">Export presets.json</button>
+        </div>
       </div>
 
-      <div class="btn-row">
-        <button id="startBtn" class="btn-start" type="button" onclick="startSession()">Start Sweep &amp; Log</button>
-        <button class="btn-stop" type="button" onclick="stopSession()">Stop</button>
-        <button class="btn-alt" type="button" onclick="exportPresets()">Export presets.json</button>
+      <div class="card">
+        <h2 class="card-title">5. Live Waveform Monitor</h2>
+        <canvas id="scopeCanvas" width="880" height="160"></canvas>
+        <div class="status-bar">
+          <span id="statusText">Idle — Ready to generate audio</span>
+          <span id="activeFreqText">Active: — Hz</span>
+        </div>
       </div>
-    </div>
 
-    <div class="card">
-      <div class="card-title">5. Live Waveform Monitor</div>
-      <canvas id="scopeCanvas" width="880" height="160"></canvas>
-      <div class="status-bar">
-        <span id="statusText">Idle — Ready to generate audio</span>
-        <span id="activeFreqText">Active: — Hz</span>
+      <div class="card">
+        <h2 class="card-title">6. Session Log (<span id="logCount">0</span>)</h2>
+        <div class="btn-row" style="margin-top: 0;">
+          <button class="btn-alt" type="button" onclick="exportCSV()">Download session_logs.csv</button>
+          <button class="btn-alt" type="button" onclick="clearLogs()">Clear Logs</button>
+        </div>
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Witness</th>
+                <th>Preset</th>
+                <th>Range (Hz)</th>
+                <th>Eloptic Rates</th>
+                <th>Phase 180°</th>
+                <th>7.83 Hz</th>
+              </tr>
+            </thead>
+            <tbody id="logTableBody"></tbody>
+          </table>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="card">
-      <div class="card-title">6. Session Log (<span id="logCount">0</span>)</div>
-      <div class="btn-row" style="margin-top: 0;">
-        <button class="btn-alt" type="button" onclick="exportCSV()">Download session_logs.csv</button>
-        <button class="btn-alt" type="button" onclick="clearLogs()">Clear Logs</button>
+    <!-- URDU GUIDE VIEW -->
+    <section id="view-urdu" class="view-section urdu-rtl">
+      <div class="card">
+        <h2 class="card-title">چکرا اور ہائیرونیمس ریڈیونکس اسٹوڈیو — مکمل نظریہ اور طریقۂ استعمال</h2>
+        <p style="margin: 0; color: #cbd5e1; font-size: 0.96rem;">
+          یہ ٹول <strong>سات چکراز (Chakras)</strong> کی تعدد (Frequencies)، <strong>ہائیرونیمس ایلوپٹک ڈائلز (Hieronymus Eloptic Dials)</strong>،
+          <strong>ورچوئل رب پلیٹ (Rub Plate)</strong>، اور <strong>180° اسٹیریو فیز انورژن</strong> کو یکجا کرتا ہے تاکہ آپ موبائل، ٹیبلٹ یا کمپیوٹر سے براہِ راست آڈیو سویپ اور سیشن لاگ چلا سکیں۔
+        </p>
       </div>
-      <div class="table-box">
-        <table>
-          <thead>
-            <tr>
-              <th>Timestamp</th>
-              <th>Witness</th>
-              <th>Preset</th>
-              <th>Range (Hz)</th>
-              <th>Eloptic Rates</th>
-              <th>Phase 180°</th>
-              <th>7.83 Hz</th>
-            </tr>
-          </thead>
-          <tbody id="logTableBody"></tbody>
-        </table>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">1. بنیادی نظریہ (Theory)</h2>
+          <ul class="guide-list">
+            <li><strong>چکرا فریکوئنسی سویپ:</strong> انسانی جسم کے سات توانائی مراکز (Root سے Crown تک) کے لیے مخصوص فریکوئنسی رینج دی گئی ہیں (مثلاً Root <code>256–396 Hz</code> اور Crown <code>480–963 Hz</code>)۔</li>
+            <li><strong>ہائیرونیمس ایلوپٹک ڈائلز:</strong> چار عددی ڈائلز (<code>0</code> سے <code>100</code> تک) مل کر ایک <strong>Rate Code</strong> بناتے ہیں۔ ان چاروں کا مجموعہ (<code>Sum % 37</code>) سیشن کے لیے ایک منفرد <strong>Resonance Modulus</strong> طے کرتا ہے۔</li>
+            <li><strong>ورچوئل رب پلیٹ (Stick Detector):</strong> روایتی ریڈیونکس مشین میں آپریٹر رب پلیٹ پر انگلی پھیر کر "Stick" (چپکاؤ / ارتعاش) محسوس کرتا ہے۔ یہاں جب آپ کی انگلی یا ماؤس کے کوآرڈینیٹس ڈائل کے Modulus سے میچ کرتے ہیں تو پلیٹ سبز ہو کر <code>STICK / RESONANCE TRIGGER</code> دکھاتی ہے۔</li>
+            <li><strong>180° فیز انورژن (<code>R = -L</code>) اور شومان ریزونینس:</strong> دائیں اور بائیں چینل کو الٹنے سے Mobius کوائل یا فولڈڈ ہیڈفونز میں اسکیلر فیلڈ بنتا ہے، اور <code>7.83 Hz</code> آن کرنے سے زمین کی قدرتی تعدد شامل ہو جاتی ہے۔</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">2. استعمال کرنے کا طریقہ (Step-by-Step)</h2>
+          <ol class="guide-list">
+            <li><span class="badge">1</span><strong>ہدف اور نوٹس لکھیں:</strong> خانہ نمبر 1 میں متعلقہ شخص یا نیت (Witness) کا نام لکھیں۔</li>
+            <li><span class="badge">2</span><strong>پری سیٹ منتخب کریں:</strong> خانہ نمبر 2 سے کوئی چکرا پری سیٹ چنیں (فریکوئنسی اور ڈائلز خودکار سیٹ ہو جائیں گے)۔ آپ نیا نام لکھ کر <strong>Save</strong> بھی کر سکتے ہیں۔</li>
+            <li><span class="badge">3</span><strong>ایلوپٹک ڈائلز اور رب پلیٹ:</strong> ڈائلز کو ایڈجسٹ کریں یا <strong>Randomize Dials</strong> دبائیں، پھر نیچے رب پلیٹ پر انگلی یا ماؤس پھیر کر Resonance چیک کریں۔</li>
+            <li><span class="badge">4</span><strong>سویپ شروع کریں:</strong> <code>180° Phase Inversion</code> چیک رکھیں اور <strong>▶ Start Sweep &amp; Log</strong> دبائیں۔ لائیو ویو فارم پر دونوں چینلز چلتے نظر آئیں گے اور سیشن نیچے جدول (Log) میں محفوظ ہو جائے گا۔</li>
+            <li><span class="badge">5</span><strong>ایکسپورٹ:</strong> آپ <code>presets.json</code> اور <code>session_logs.csv</code> فائلز ڈاؤن لوڈ کر کے محفوظ رکھ سکتے ہیں۔</li>
+          </ol>
+          <div class="warn-box">
+            <strong>موبائل / ٹیبلٹ آڈیو احتیاط:</strong> آڈیو شروع کرنے سے پہلے فون یا ٹیبلٹ کی سیٹنگز میں <strong>Mono Audio</strong>، <strong>Dolby Atmos / Spatial Audio</strong>، اور <strong>Equalizer</strong> کو بند (OFF) رکھیں۔
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   </div>
 
   <script>
@@ -385,6 +619,17 @@
     let running = false;
     let animId = null;
     let currentFreqDisplay = 0;
+
+    // Tab switcher
+    document.querySelectorAll(".nav-tab[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".nav-tab[data-tab]").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".view-section").forEach((sec) => {
+          sec.classList.toggle("active", sec.id === `view-${target}`);
+        });
+      });
+    });
 
     function getDials() {
       return [1, 2, 3, 4].map((n) => {
@@ -430,7 +675,7 @@
         plate.textContent = `STICK / RESONANCE TRIGGER — Rate ${d.join("-")} (Mod ${threshold})`;
       } else {
         plate.classList.remove("stick");
-        plate.textContent = "Scanning eloptic field... move pointer across plate";
+        plate.textContent = "Scanning eloptic field... move pointer or finger across plate";
       }
     }
 
@@ -651,7 +896,7 @@
     function stopSession(label = "Stopped") {
       running = false;
       cancelAnimationFrame(animId);
-      document.getElementById("startBtn").textContent = "Start Sweep & Log";
+      document.getElementById("startBtn").textContent = "▶ Start Sweep & Log";
       document.getElementById("statusText").textContent = label;
       document.getElementById("activeFreqText").textContent = "Active: — Hz";
       drawScope(currentFreqDisplay || 256, document.getElementById("phaseInvertCheck").checked, document.getElementById("schumannCheck").checked);
