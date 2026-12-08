@@ -270,6 +270,22 @@
     .btn-purple { background: var(--purple); }
     .btn-emerald { background: var(--emerald); }
     .btn-sky { background: var(--sky); }
+    .btn-match { background: #16a34a; color: #fff; font-weight: 700; flex: 1 1 160px; }
+    .btn-nomatch { background: #dc2626; color: #fff; font-weight: 700; flex: 1 1 160px; }
+
+    .judgment-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .plate-note {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
 
     .potency-row {
       display: flex;
@@ -512,7 +528,11 @@
             </label>
 
             <div style="margin-top: 14px;">
-              <button type="button" class="btn-purple btn-full" id="savePresetBtn">Save Kavanah Preset JSON</button>
+              <input type="file" id="loadPresetInput" class="hidden-input" accept=".json,application/json" />
+              <div class="btn-grid-2" style="margin-top: 0;">
+                <button type="button" class="btn-purple" id="savePresetBtn">Save Kavanah Preset JSON</button>
+                <button type="button" class="btn-slate" id="loadPresetBtn">Load Preset JSON</button>
+              </div>
               <div class="btn-grid-2">
                 <button type="button" class="btn-emerald" id="exportJsonBtn">Export JSON Log</button>
                 <button type="button" class="btn-sky" id="exportCsvBtn">Export CSV</button>
@@ -524,16 +544,24 @@
         <!-- RIGHT COLUMN -->
         <div class="col">
           <div class="card">
-            <h2 class="card-title title-green">2. Cursor-Sensitive Rub Plate (Move / Pause / Click to Mark)</h2>
+            <h2 class="card-title title-green">2. Structural Link Rub Plate (Witness ↔ Rate &amp; Potency)</h2>
 
             <div class="telem-bar">
               <span class="telem-speed" id="speedReadout">Speed: 0.0 px/s</span>
               <span class="telem-state" id="stateReadout">State: IDLE</span>
-              <span class="telem-marks" id="marksReadout">Marks: 0</span>
-              <button type="button" class="btn-amber telem-right" id="markBtn">MARK RESPONSE (Space)</button>
+              <span class="telem-marks" id="marksReadout">Markers: 0 | Judgments: 0</span>
+              <button type="button" class="btn-amber telem-right" id="markBtn">MARK POINT (Space)</button>
             </div>
 
             <canvas id="rubCanvas" class="rub-canvas" width="760" height="340"></canvas>
+
+            <div class="judgment-bar">
+              <button type="button" class="btn-match" id="btnMatchStick">✓ MATCH / STICK</button>
+              <button type="button" class="btn-nomatch" id="btnNoMatch">✕ NO MATCH</button>
+            </div>
+            <div class="plate-note">
+              Motion speed, <code>SLOWING</code>, and <code>PAUSED</code> are supporting observations only—use <strong>✓ MATCH / STICK</strong> or <strong>✕ NO MATCH</strong> to record your final operator judgment.
+            </div>
           </div>
 
           <div class="card">
@@ -548,11 +576,11 @@
     <section id="view-guide" class="view-section">
       <div class="guide-grid">
         <div class="card guide-full">
-          <h2 class="card-title title-cyan">Dual-Plate Diagnostic &amp; Rub-Plate Logger — Operator Guide</h2>
+          <h2 class="card-title title-cyan">Dual-Plate Structural Link &amp; Operator Judgment — Guide</h2>
           <p style="margin: 0; color: #cbd5e1; font-size: 0.94rem;">
-            This module provides a digital <strong>Dual-Plate Witness &amp; Simillimum Testing</strong> workflow:
-            <strong>Plate 1</strong> holds the patient/sample witness (name, note, photo, and freehand signature),
-            while <strong>Plate 2</strong> tracks cursor/touch motion, slowing, pauses, and response marks for unbiased potency testing.
+            This module pairs <strong>Plate 1 (Witness / Sample)</strong> with <strong>Plate 2 (Structural Link Rub Plate)</strong>
+            connecting the witness with the active Rate and Potency under test. Motion speed, <code>SLOWING</code>, and <code>PAUSED</code>
+            telemetry are supporting observations—the operator records the final match decision using <strong>✓ MATCH / STICK</strong> or <strong>✕ NO MATCH</strong>.
           </p>
         </div>
 
@@ -561,18 +589,17 @@
           <ol class="guide-list" style="padding-right: 0; padding-left: 20px;">
             <li><strong>Set Up Plate 1 (Witness):</strong> Enter the Patient/Witness Name and Reference Note. Optionally load a local photo and draw a signature with mouse, stylus, or finger.</li>
             <li><strong>Select Rate &amp; Potency:</strong> Pick a Copen/Vitality rate (or enter a Custom Rate) and use <strong>Prev / Next</strong> to cycle potencies from <code>6X</code>–<code>CM</code> and <code>LM1</code>–<code>LM12</code>.</li>
-            <li><strong>Enable Blind Potency Mode (Optional):</strong> Check <strong>Blind Potency Mode</strong> to mask the potency on screen (<code>[BLIND / HIDDEN]</code>) during testing to avoid expectation bias. Exports still log the true potency.</li>
-            <li><strong>Test on Plate 2 (Rub Plate):</strong> Move your cursor or drag your finger across the Rub Plate. Mark a response by clicking/tapping the plate, pressing <strong>Spacebar</strong>, or tapping <strong>MARK RESPONSE</strong>.</li>
+            <li><strong>Enable Blind Potency Mode (Optional):</strong> Check <strong>Blind Potency Mode</strong> to mask the potency on screen (<code>[BLIND / HIDDEN]</code>) during testing to reduce expectation bias. Exports still log the true potency.</li>
+            <li><strong>Record Judgment on Plate 2:</strong> Move across the Rub Plate while observing speed/pauses, optionally drop supporting markers (click/tap, <strong>Spacebar</strong>, or <strong>MARK POINT</strong>), then click <strong>✓ MATCH / STICK</strong> or <strong>✕ NO MATCH</strong>.</li>
           </ol>
         </div>
 
         <div class="card">
-          <h2 class="card-title title-green">2. Motion Telemetry &amp; Exports</h2>
+          <h2 class="card-title title-green">2. Telemetry, Presets &amp; Exports</h2>
           <ul class="guide-list" style="padding-right: 0; padding-left: 20px;">
-            <li><strong>Speed &amp; State Readout:</strong> Tracks smoothed pointer velocity (<code>px/s</code>). Dropping below <code>45 px/s</code> enters <code>SLOWING</code>; holding for <code>0.22s+</code> logs <code>PAUSED</code>.</li>
-            <li><strong>Visual Feedback:</strong> Cyan dots show your recent motion trail; amber rings mark every <code>RESPONSE_MARKED</code> point.</li>
-            <li><strong>Save Kavanah Preset JSON:</strong> Saves the active witness, rate, potency, and latest response mark as <code>kavanah_preset_&lt;sessionId&gt;.json</code>.</li>
-            <li><strong>Export JSON / CSV Log:</strong> Downloads the complete timestamped event &amp; motion log as <code>.json</code> or <code>.csv</code>.</li>
+            <li><strong>Supporting Observations:</strong> Speed (<code>px/s</code>), <code>SLOWING</code> (&lt; <code>45 px/s</code>), and <code>PAUSED</code> (≥ <code>0.22s</code>) are logged as motion observations, not automatic confirmations.</li>
+            <li><strong>Save &amp; Load Preset JSON:</strong> <strong>Save Kavanah Preset JSON</strong> prioritizes your latest <code>MATCH_STICK</code> potency (falling back to the active potency). Use <strong>Load Preset JSON</strong> to restore a saved preset into the form.</li>
+            <li><strong>Export JSON / CSV Log:</strong> Downloads the full session log including separate <code>operator_judgments</code>, motion events, and supporting markers.</li>
           </ul>
         </div>
       </div>
@@ -584,7 +611,7 @@
         <div class="card guide-full">
           <h2 class="card-title">ڈوئل پلیٹ تشخیصی نظام (Dual-Plate Diagnostic) — نظریہ اور طریقۂ استعمال</h2>
           <p style="margin: 0; color: #cbd5e1; font-size: 0.96rem;">
-            یہ صفحہ روایتی <strong>ڈوئل پلیٹ ریڈیونکس تشخیص (Dual-Plate Diagnostic)</strong> اور <strong>سمیلی مم پوٹینسی ٹیسٹنگ (Simillimum Potency)</strong> کے لیے بنایا گیا ہے۔ اس میں پہلی پلیٹ پر مریض یا ہدف کا نمونہ (نام، تصویر، دستخط) رکھا جاتا ہے اور دوسری پلیٹ پر حرکت اور توقف (Rub Plate) کے ذریعے ردِعمل ریکارڈ کیا جاتا ہے۔
+            یہ صفحہ <strong>پلیٹ 1 (Witness Plate)</strong> اور <strong>پلیٹ 2 (Structural Link Rub Plate)</strong> کو جوڑتا ہے تاکہ آپ ہدف کے نام، تصویر اور دستخط کے ساتھ منتخب ریٹ اور پوٹینسی کی جانچ کر سکیں۔ رفتار (<code>px/s</code>) اور توقف (<code>PAUSED</code>) صرف معاون مشاہدات ہیں؛ حتمی فیصلہ آپ خود <strong>✓ MATCH / STICK</strong> یا <strong>✕ NO MATCH</strong> دبا کر ریکارڈ کرتے ہیں۔
           </p>
         </div>
 
@@ -594,7 +621,7 @@
             <li><strong>پلیٹ 1 (Witness Plate):</strong> یہاں ہدف کا نام، نوٹ، تصویر (Photo)، اور ہاتھ یا اسٹائلس سے دستخط (Signature) محفوظ کیے جاتے ہیں تاکہ سیشن کا مکمل ریکارڈ رہے۔</li>
             <li><strong>ریٹ اور پوٹینسی (<code>6X</code> تا <code>CM</code> / <code>LM1–LM12</code>):</strong> آپ Copen یا عمومی ریٹس منتخب کر سکتے ہیں اور <code>Prev</code> / <code>Next</code> سے پوٹینسی تبدیل کر سکتے ہیں۔</li>
             <li><strong>بلائنڈ پوٹینسی موڈ (Blind Mode):</strong> جانچ کے دوران ذہنی تعصب (Expectation Bias) سے بچنے کے لیے یہ آپشن اسکرین پر پوٹینسی کو <code>[BLIND / HIDDEN]</code> کر دیتا ہے، لیکن JSON اور CSV ایکسپورٹ میں اصل پوٹینسی محفوظ رہتی ہے۔</li>
-            <li><strong>پلیٹ 2 (Rub Plate):</strong> چونکہ شیشے کی اسکرین یا ماؤس میں حقیقی جسمانی چپکاؤ نہیں ہوتا، اس لیے سسٹم آپ کے کرسر یا انگلی کی رفتار (<code>px/s</code>)، سست روی (<code>SLOWING</code>)، اور توقف (<code>PAUSED</code>) کو ناپتا ہے۔</li>
+            <li><strong>پلیٹ 2 (Structural Link Rub Plate):</strong> کرسر یا انگلی کی رفتار (<code>px/s</code>)، سست روی (<code>SLOWING</code>)، اور توقف (<code>PAUSED</code>) صرف مددگار اشارے ہیں، خودکار تشخیص نہیں۔ اصل فیصلہ آپ کے <code>MATCH_STICK</code> یا <code>NO_MATCH</code> بٹن سے محفوظ ہوتا ہے۔</li>
           </ul>
         </div>
 
@@ -602,9 +629,9 @@
           <h2 class="card-title">2. استعمال کرنے کا عملی طریقہ</h2>
           <ol class="guide-list">
             <li><span class="badge">1</span><strong>نمونہ درج کریں:</strong> بائیں جانب نام اور نوٹ لکھیں، چاہیں تو <strong>Load Photo</strong> سے تصویر لگائیں اور دستخط کے خانے میں دستخط کریں۔</li>
-            <li><span class="badge">2</span><strong>ریٹ اور پوٹینسی چنیں:</strong> مناسب ریٹ منتخب کریں۔ اگر غیر جانبدار ٹیسٹ کرنا ہو تو <strong>Blind Potency Mode</strong> آن کر لیں۔</li>
-            <li><span class="badge">3</span><strong>رب پلیٹ پر جانچ:</strong> پلیٹ 2 پر ماؤس یا انگلی آہستہ گھمائیں۔ جہاں ردِعمل محسوس ہو وہاں پلیٹ پر کلک/ٹیپ کریں، <strong>MARK RESPONSE</strong> دبائیں، یا کی بورڈ پر <strong>Spacebar</strong> دبائیں۔</li>
-            <li><span class="badge">4</span><strong>لاگ اور ایکسپورٹ:</strong> نیچے لائیو لاگ میں تمام حرکت اور مارکس ریکارڈ ہوتے رہیں گے۔ آخر میں <strong>Save Kavanah Preset JSON</strong>، <strong>Export JSON Log</strong> یا <strong>Export CSV</strong> سے ریکارڈ محفوظ کر لیں۔</li>
+            <li><span class="badge">2</span><strong>ریٹ اور پوٹینسی چنیں:</strong> مناسب ریٹ منتخب کریں۔ غیر جانبدار ٹیسٹ کے لیے <strong>Blind Potency Mode</strong> آن کر لیں۔</li>
+            <li><span class="badge">3</span><strong>رب پلیٹ پر جانچ اور فیصلہ:</strong> پلیٹ 2 پر ماؤس یا انگلی گھمائیں، چاہیں تو <strong>MARK POINT</strong> / <strong>Spacebar</strong> سے نشان لگائیں، اور پھر <strong>✓ MATCH / STICK</strong> یا <strong>✕ NO MATCH</strong> دبائیں۔</li>
+            <li><span class="badge">4</span><strong>پری سیٹ اور لاگ ایکسپورٹ:</strong> <strong>Save Kavanah Preset JSON</strong> آخری <code>MATCH_STICK</code> پوٹینسی کو ترجیح دے کر فائل محفوظ کرتا ہے، اور <strong>Load Preset JSON</strong> سے آپ پرانی فائل دوبارہ لوڈ کر سکتے ہیں۔</li>
           </ol>
         </div>
       </div>
@@ -638,6 +665,7 @@
       // State
       const events = [];
       const responseMarks = [];
+      const operatorJudgments = [];
       let potencyIndex = POTENCIES.indexOf("200C");
       let loadedImageName = "";
 
@@ -947,6 +975,10 @@
         stateReadoutEl.textContent = "State: LEFT_PLATE";
       });
 
+      function updateTelemetryCounts() {
+        marksReadoutEl.textContent = `Markers: ${responseMarks.length} | Judgments: ${operatorJudgments.length}`;
+      }
+
       function markResponse(trigger, x = null, y = null, speed = null) {
         const xVal = x !== null ? x : (lastX ?? 0);
         const yVal = y !== null ? y : (lastY ?? 0);
@@ -954,10 +986,40 @@
 
         const entry = logEvent("RESPONSE_MARKED", xVal, yVal, spdVal, { trigger });
         responseMarks.push(entry);
-        marksReadoutEl.textContent = `Marks: ${responseMarks.length}`;
+        updateTelemetryCounts();
         stateReadoutEl.textContent = `State: MARKED (${trigger})`;
       }
 
+      function recordOperatorJudgment(verdict) {
+        if (verdict !== "MATCH_STICK" && verdict !== "NO_MATCH") return;
+
+        const xVal = lastX ?? 0;
+        const yVal = lastY ?? 0;
+        const spdVal = Number(smoothedSpeed.toFixed(2));
+
+        const entry = logEvent("OPERATOR_JUDGMENT", xVal, yVal, spdVal, {
+          operator_judgment: verdict
+        });
+        operatorJudgments.push(entry);
+        updateTelemetryCounts();
+
+        const shownPotency = blindModeCheckEl.checked ? "[BLIND / HIDDEN]" : POTENCIES[potencyIndex];
+        const label = verdict === "MATCH_STICK" ? "MATCH / STICK" : "NO MATCH";
+        stateReadoutEl.textContent = `Judgment: ${label}`;
+        appendLog(`[JUDGMENT] ${entry.witness_name} | Rate: ${entry.active_rate} | Potency: ${shownPotency} --> ${label} (${spdVal} px/s)`);
+      }
+
+      function getLatestMatchedJudgment() {
+        for (let i = operatorJudgments.length - 1; i >= 0; i--) {
+          if (operatorJudgments[i].operator_judgment === "MATCH_STICK") {
+            return operatorJudgments[i];
+          }
+        }
+        return null;
+      }
+
+      document.getElementById("btnMatchStick").addEventListener("click", () => recordOperatorJudgment("MATCH_STICK"));
+      document.getElementById("btnNoMatch").addEventListener("click", () => recordOperatorJudgment("NO_MATCH"));
       document.getElementById("markBtn").addEventListener("click", () => markResponse("manual_button"));
       document.addEventListener("keydown", (e) => {
         if (e.code === "Space" && !["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) {
@@ -1012,8 +1074,12 @@
       }
 
       document.getElementById("savePresetBtn").addEventListener("click", () => {
+        const latestMatch = getLatestMatchedJudgment();
+        const selectedPotency = latestMatch ? latestMatch.potency : POTENCIES[potencyIndex];
+        const activeRate = latestMatch ? latestMatch.active_rate : getActiveRate();
+
         const preset = {
-          preset_type: "kavanah_matrix_simillimum_preset",
+          preset_type: "kavanah_structural_link_preset",
           created_at: new Date().toISOString(),
           session_id: sessionId,
           witness: {
@@ -1023,15 +1089,63 @@
             signature_strokes_count: signatureStrokes.length
           },
           selection: {
-            active_rate: getActiveRate(),
-            potency: POTENCIES[potencyIndex],
+            active_rate: activeRate,
+            potency: selectedPotency,
             blind_mode_used: blindModeCheckEl.checked,
-            response_marks_recorded: responseMarks.length
+            response_marks_recorded: responseMarks.length,
+            total_judgments_recorded: operatorJudgments.length
           },
+          latest_matched_judgment: latestMatch,
           latest_response_mark: responseMarks[responseMarks.length - 1] || null
         };
         downloadFile(`kavanah_preset_${sessionId}.json`, JSON.stringify(preset, null, 2), "application/json");
-        appendLog(`[PRESET] Exported kavanah_preset_${sessionId}.json`);
+        appendLog(`[PRESET] Exported kavanah_preset_${sessionId}.json (Potency: ${blindModeCheckEl.checked ? "[BLIND / HIDDEN]" : selectedPotency})`);
+      });
+
+      const loadPresetInput = document.getElementById("loadPresetInput");
+      document.getElementById("loadPresetBtn").addEventListener("click", () => loadPresetInput.click());
+      loadPresetInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(String(reader.result));
+            const wName = data.witness?.name;
+            const wNotes = data.witness?.notes ?? data.witness?.note;
+            if (typeof wName === "string" && wName !== "UNNAMED" && wName !== "UNNAMED_WITNESS") {
+              witnessNameEl.value = wName;
+            }
+            if (typeof wNotes === "string") {
+              witnessNotesEl.value = wNotes;
+            }
+
+            const loadedRate = data.selection?.active_rate ?? data.rate;
+            if (typeof loadedRate === "string" && loadedRate.trim()) {
+              const hasOption = Array.from(rateSelectEl.options).some((opt) => opt.value === loadedRate);
+              if (hasOption) {
+                rateSelectEl.value = loadedRate;
+              } else {
+                rateSelectEl.value = "Custom Rate";
+                customRateEl.value = loadedRate;
+              }
+            }
+
+            const loadedPot = data.selection?.potency ?? data.selectedPotency;
+            const potIdx = POTENCIES.indexOf(loadedPot);
+            if (potIdx !== -1) {
+              potencyIndex = potIdx;
+              updatePotencyUI();
+            }
+
+            appendLog(`[PRESET] Loaded ${file.name} | Rate: ${getActiveRate()} | Potency: ${blindModeCheckEl.checked ? "[BLIND / HIDDEN]" : POTENCIES[potencyIndex]}`);
+          } catch (err) {
+            alert(`Could not parse preset JSON: ${err.message}`);
+          } finally {
+            loadPresetInput.value = "";
+          }
+        };
+        reader.readAsText(file);
       });
 
       document.getElementById("exportJsonBtn").addEventListener("click", () => {
@@ -1045,7 +1159,10 @@
             signature_strokes: signatureStrokes
           },
           last_selected_potency: POTENCIES[potencyIndex],
+          latest_matched_judgment: getLatestMatchedJudgment(),
           total_events: events.length,
+          operator_judgments_count: operatorJudgments.length,
+          operator_judgments: operatorJudgments,
           response_marks_count: responseMarks.length,
           response_marks: responseMarks,
           events
@@ -1057,7 +1174,7 @@
       document.getElementById("exportCsvBtn").addEventListener("click", () => {
         const cols = [
           "timestamp", "session_id", "witness_name", "active_rate",
-          "potency", "blind_mode", "event_type", "x", "y",
+          "potency", "blind_mode", "event_type", "operator_judgment", "x", "y",
           "speed_px_per_sec", "pause_duration_sec", "trigger"
         ];
         const escapeCsv = (val) => {
